@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bono Contribución Sede Social - Barrio Carolina II</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Datos de Cartones pre-cargados (compatible con file:// y web) -->
+    <script src="cartones.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+        }
+        .ticket-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+    <!-- HEADER PRINCIPAL -->
+    <header class="gradient-header text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Bono Oficial</span>
+                        <span class="text-xs text-sky-200">Personería Jurídica 3147</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sede Social Barrio Carolina II</h1>
+                    <p class="text-sky-100 text-sm mt-0.5">Gran Bono Contribución: 100 Cartones de 10 Números (000 al 999)</p>
+                </div>
+                <!-- Mini Stats -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 flex items-center justify-around gap-6">
+                    <div class="text-center">
+                        <span class="block text-xs uppercase text-sky-200 font-semibold">Valor Cartón</span>
+                        <span class="text-xl sm:text-2xl font-black text-amber-300">$3.000</span>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="text-center">
+                        <span class="block text-xs uppercase text-sky-200 font-semibold">Vendidos</span>
+                        <span id="stat-vendidos" class="text-xl sm:text-2xl font-black text-white">0/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso Comunitario -->
+            <div class="mt-4 pt-3 border-t border-white/10">
+                <div class="flex justify-between text-xs text-sky-100 mb-1 font-medium">
+                    <span id="progress-text">Progreso de recaudación comunitaria: 0%</span>
+                    <span id="progress-monto">$0 recaudados de $300.000</span>
+                </div>
+                <div class="w-full bg-black/20 rounded-full h-3 overflow-hidden p-0.5">
+                    <div id="progress-bar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-2 rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- PREMIOS DEL SORTEO -->
+        <section class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span>🎁</span> Premios Oficiales del Bono
+                </h2>
+                <span class="text-xs text-slate-500 font-medium bg-white px-3 py-1 rounded-full shadow-sm border border-slate-200">Quiniela Nocturna de San Juan</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-amber-700 uppercase block mb-1">🥇 1° Premio</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Pizzería Verona</h3>
+                    <p class="text-xs text-slate-500 mt-1">1 Pizza 12 porciones a elección</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-sky-700 uppercase block mb-1">🥈 2° Premio</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Pastelería C. Meschini</h3>
+                    <p class="text-xs text-slate-500 mt-1">1 Postre 4/4 artesanal</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-rose-700 uppercase block mb-1">🥉 3° Premio</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Almacén Ganesha</h3>
+                    <p class="text-xs text-slate-500 mt-1">Estuche Vinos Finca Natalina</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-emerald-700 uppercase block mb-1">🏅 4° Premio</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Verdulería Menta</h3>
+                    <p class="text-xs text-slate-500 mt-1">1 Gran canasta de verduras</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-purple-700 uppercase block mb-1">🏅 5° Premio</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Tiara_Lashh</h3>
+                    <p class="text-xs text-slate-500 mt-1">Laminado cejas y lifting</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-8">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                
+                <!-- Buscador de número -->
+                <div class="flex-1 max-w-md">
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">🔍 ¿Buscás tu número de la suerte?</label>
+                    <div class="relative">
+                        <input type="text" id="input-busqueda" maxlength="3" placeholder="Ej: 274, 097 o 416..." 
+                            class="w-full pl-4 pr-24 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 font-mono text-base font-semibold">
+                        <button onclick="buscarNumero()" class="absolute right-1 top-1 bottom-1 bg-sky-600 hover:bg-sky-700 text-white px-4 rounded-lg font-medium text-xs transition">
+                            Buscar
+                        </button>
+                    </div>
+                    <div id="resultado-busqueda" class="text-xs mt-1.5 font-medium hidden"></div>
+                </div>
+
+                <!-- Botón de Simulación de Sorteo -->
+                <div>
+                    <button onclick="abrirSimulador()" class="w-full md:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <span>🎲</span> Simular Sorteo en Vivo (20 Bolillas)
+                    </button>
+                </div>
+
+                <!-- Filtros de Estado -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                    <button onclick="filtrarCartones('TODOS')" class="filtro-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition" data-filtro="TODOS">
+                        Todos (100)
+                    </button>
+                    <button onclick="filtrarCartones('LIBRE')" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filtro="LIBRE">
+                        Disponibles 🟢
+                    </button>
+                    <button onclick="filtrarCartones('PAGADO')" class="filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filtro="PAGADO">
+                        Vendidos 🏷️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLERO DE LOS 100 CARTONES -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span>🎟️</span> Tablero de los 100 Cartones
+                </h2>
+                <span class="text-xs text-slate-500">Tocá cualquier cartón para ver sus 10 números</span>
+            </div>
+
+            <div id="grid-cartones" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10 gap-2.5">
+                <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DETALLE DE CARTÓN -->
+    <div id="modal-carton" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all animate-in fade-in zoom-in-95 duration-200">
+            
+            <!-- Cabecera del Cartón -->
+            <div class="bg-gradient-to-r from-slate-900 to-sky-950 text-white p-5 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-amber-400 tracking-wider uppercase">Bono Contribución Sede Social</span>
+                    <h3 id="modal-titulo" class="text-2xl font-black">Cartón #01</h3>
+                </div>
+                <button onclick="cerrarModal()" class="text-slate-400 hover:text-white text-2xl font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Cuerpo del Cartón -->
+            <div class="p-6">
+                <!-- Estado -->
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase text-slate-400">Estado</span>
+                    <span id="modal-badge-estado" class="px-3 py-1 rounded-full text-xs font-bold">LIBRE</span>
+                </div>
+
+                <!-- Los 10 Números del Cartón -->
+                <div class="ticket-pattern border-2 border-dashed border-sky-300 rounded-2xl p-4 mb-6 shadow-inner">
+                    <span class="block text-center text-xs font-bold uppercase text-sky-800 tracking-wider mb-2.5">Tus 10 Números Asignados</span>
+                    <div id="modal-numeros" class="grid grid-cols-5 gap-2">
+                        <!-- 10 casilleros -->
+                    </div>
+                </div>
+
+                <!-- Información del Comprador (Si está pagado) -->
+                <div id="seccion-comprador" class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-4 hidden">
+                    <span class="text-xs font-bold uppercase text-slate-500 block mb-1">Titular del Cartón</span>
+                    <p id="modal-comprador-nombre" class="font-bold text-slate-900 text-base"></p>
+                    <p id="modal-comprador-domicilio" class="text-xs text-slate-500 mt-0.5"></p>
+                    <p id="modal-comprador-fecha" class="text-[11px] text-emerald-700 font-semibold mt-1"></p>
+                </div>
+
+                <!-- Formulario de Compra (Si está libre) -->
+                <div id="seccion-compra" class="space-y-3">
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                        💡 Este cartón está <b>disponible</b>. Completá tus datos para reservarlo y pagar por Mercado Pago.
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tu Nombre y Apellido *</label>
+                        <input type="text" id="form-nombre" placeholder="Ej: Cynthia Mirarchi" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Manzana y Casa *</label>
+                            <input type="text" id="form-casa" placeholder="Ej: Mza B Casa 4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">WhatsApp *</label>
+                            <input type="tel" id="form-telefono" placeholder="Ej: 2645112233" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <button onclick="iniciarPago()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/30 text-sm transition flex items-center justify-center gap-2">
+                        <span>💳</span> Continuar al Pago ($3.000)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGO MERCADO PAGO -->
+    <div id="modal-pago" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 p-6 text-center">
+            <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl font-bold">
+                📱
+            </div>
+            <h3 class="text-xl font-black text-slate-900">Pagar con Mercado Pago</h3>
+            <p class="text-xs text-slate-500 mt-1">Escaneá el código QR o realizá una transferencia:</p>
+
+            <!-- Imagen QR de Mercado Pago -->
+            <div class="my-4 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 inline-block shadow-sm">
+                <img id="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=0002010102115802AR5927BARRIO%20CAROLINA%20II%20SEDE%20SOCIAL6008SAN%20JUAN62150511CAROLINA26304E856" 
+                    alt="QR Mercado Pago" class="w-48 h-48 mx-auto rounded-xl">
+                <span class="block text-[11px] font-bold text-slate-600 mt-2">Monto a Transferir: $3.000</span>
+            </div>
+
+            <!-- Datos bancarios para copiar -->
+            <div class="bg-slate-100 rounded-xl p-3 text-left space-y-1.5 text-xs text-slate-700 mb-4 border border-slate-200">
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-slate-500">Alias:</span>
+                    <button onclick="copiarDato('carolina2.social', 'Alias')" class="font-mono font-bold text-sky-700 hover:underline">carolina2.social 📋</button>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-slate-500">CBU / CVU:</span>
+                    <button onclick="copiarDato('0000003100158895049944', 'CBU')" class="font-mono font-bold text-sky-700 hover:underline">0000003100158895049944 📋</button>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-slate-500">Titular:</span>
+                    <span class="font-medium text-slate-800">Andrea Cristina Alonso Cozza</span>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="space-y-2">
+                <button onclick="enviarComprobanteWhatsapp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">
+                    <span>💬</span> Enviar Comprobante al WhatsApp del Bot
+                </button>
+                <button onclick="cerrarModalPago()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition">
+                    Cerrar ventana
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SIMULADOR DE SORTEO -->
+    <div id="modal-simulador" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
+                <div>
+                    <h3 class="text-xl font-black text-slate-900 flex items-center gap-2">
+                        <span>🎰</span> Simulador de Sorteo (Quiniela 20 Números)
+                    </h3>
+                    <p class="text-xs text-slate-500">Extrae 20 números al azar del 000 al 999 y comprueba los aciertos</p>
+                </div>
+                <button onclick="cerrarSimulador()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
+            </div>
+
+            <div class="flex gap-3 mb-4">
+                <button onclick="ejecutarSorteoSimulado()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                    <span>⚡</span> Sortear 20 Números Ahora
+                </button>
+                <button onclick="resetearSorteoSimulado()" class="px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-xs">
+                    Reiniciar
+                </button>
+            </div>
+
+            <!-- Números Sorteados -->
+            <div class="mb-4">
+                <span class="text-xs font-bold uppercase text-slate-500 block mb-1.5">Números Extraídos (20):</span>
+                <div id="sim-bolillas" class="flex flex-wrap gap-1.5 min-h-[48px] p-2.5 bg-slate-100 rounded-xl border border-slate-200">
+                    <span class="text-xs text-slate-400 italic">Presiona "Sortear 20 Números" para comenzar...</span>
+                </div>
+            </div>
+
+            <!-- Ranking de Aciertos -->
+            <div>
+                <span class="text-xs font-bold uppercase text-slate-500 block mb-1.5">Cartones con Mayor Cantidad de Aciertos:</span>
+                <div id="sim-ranking" class="max-h-56 overflow-y-auto space-y-1.5 pr-1 text-xs">
+                    <span class="text-slate-400 italic">Los resultados aparecerán aquí tras el sorteo.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let cartonesData = [];
+        let cartonSeleccionado = null;
+        let filtroActual = 'TODOS';
+
+        // Cargar datos
+        async function cargarDatos() {
+            try {
+                if (window.CARTONES_DATA && window.CARTONES_DATA.length > 0) {
+                    cartonesData = window.CARTONES_DATA;
+                } else {
+                    const res = await fetch('cartones.json');
+                    cartonesData = await res.json();
+                }
+                actualizarEstadisticas();
+                renderizarTablero();
+            } catch (err) {
+                if (window.CARTONES_DATA) {
+                    cartonesData = window.CARTONES_DATA;
+                    actualizarEstadisticas();
+                    renderizarTablero();
+                } else {
+                    console.error("Error cargando cartones:", err);
+                }
+            }
+        }
+
+        // Estadísticas y progreso
+        function actualizarEstadisticas() {
+            const total = cartonesData.length;
+            const vendidos = cartonesData.filter(c => c.estado === 'PAGADO').length;
+            const recaudado = vendidos * 3000;
+            const porcentaje = Math.round((vendidos / total) * 100);
+
+            document.getElementById('stat-vendidos').textContent = `${vendidos}/${total}`;
+            document.getElementById('progress-text').textContent = `Progreso de recaudación comunitaria: ${porcentaje}% (${vendidos} de ${total} cartones)`;
+            document.getElementById('progress-monto').textContent = `$${recaudado.toLocaleString('es-AR')} de $300.000`;
+            document.getElementById('progress-bar').style.width = `${porcentaje}%`;
+        }
+
+        // Renderizar Tablero
+        function renderizarTablero() {
+            const grid = document.getElementById('grid-cartones');
+            grid.innerHTML = '';
+
+            const filtrados = cartonesData.filter(c => {
+                if (filtroActual === 'TODOS') return true;
+                return c.estado === filtroActual;
+            });
+
+            filtrados.forEach(c => {
+                const card = document.createElement('div');
+                card.id = `carton-card-${c.id}`;
+                card.onclick = () => abrirModalCarton(c.id);
+
+                let bgClass = "bg-white hover:border-sky-400 border-slate-200 text-slate-800";
+                let badgeClass = "bg-slate-100 text-slate-600";
+                let estadoTexto = "LIBRE";
+
+                if (c.estado === 'PAGADO') {
+                    bgClass = "bg-emerald-50/80 border-emerald-300 text-emerald-950";
+                    badgeClass = "bg-emerald-600 text-white";
+                    estadoTexto = "VENDIDO";
+                } else if (c.estado === 'RESERVADO') {
+                    bgClass = "bg-amber-50/80 border-amber-300 text-amber-950";
+                    badgeClass = "bg-amber-500 text-white";
+                    estadoTexto = "RESERVA";
+                }
+
+                card.className = `${bgClass} border rounded-xl p-2.5 cursor-pointer shadow-sm hover:shadow-md transition text-center flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                        <span class="text-[10px] font-black uppercase text-slate-400">#${c.numeroCarton}</span>
+                        <span class="${badgeClass} text-[9px] font-extrabold px-1.5 py-0.5 rounded-md uppercase">${estadoTexto}</span>
+                    </div>
+                    <div class="my-1">
+                        <span class="text-sm font-black text-slate-900">Cartón ${c.numeroCarton}</span>
+                        <span class="block text-[10px] text-slate-500 truncate mt-0.5">${c.comprador ? c.comprador.vecino : 'Disponible'}</span>
+                    </div>
+                    <div class="text-[9px] text-sky-700 font-semibold mt-1">Ver 10 números 👉</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Abrir Modal Cartón
+        function abrirModalCarton(id) {
+            cartonSeleccionado = cartonesData.find(c => c.id === id);
+            if (!cartonSeleccionado) return;
+
+            document.getElementById('modal-titulo').textContent = `Cartón #${cartonSeleccionado.numeroCarton}`;
+            
+            // Badge Estado
+            const badge = document.getElementById('modal-badge-estado');
+            badge.textContent = cartonSeleccionado.estado;
+            if (cartonSeleccionado.estado === 'PAGADO') {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+            } else if (cartonSeleccionado.estado === 'RESERVADO') {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            } else {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700";
+            }
+
+            // Los 10 Números
+            const contenedorNumeros = document.getElementById('modal-numeros');
+            contenedorNumeros.innerHTML = '';
+            cartonSeleccionado.numeros.forEach(n => {
+                const div = document.createElement('div');
+                div.className = "bg-white border border-slate-300 rounded-lg py-2 text-center font-mono font-black text-base text-slate-800 shadow-sm";
+                div.textContent = n;
+                contenedorNumeros.appendChild(div);
+            });
+
+            // Secciones compra vs comprador
+            const seccionComprador = document.getElementById('seccion-comprador');
+            const seccionCompra = document.getElementById('seccion-compra');
+
+            if (cartonSeleccionado.estado === 'PAGADO' && cartonSeleccionado.comprador) {
+                seccionComprador.classList.remove('hidden');
+                seccionCompra.classList.add('hidden');
+                document.getElementById('modal-comprador-nombre').textContent = cartonSeleccionado.comprador.vecino;
+                document.getElementById('modal-comprador-domicilio').textContent = `Domicilio: ${cartonSeleccionado.comprador.casa || '-'}`;
+                document.getElementById('modal-comprador-fecha').textContent = `Pagado el: ${cartonSeleccionado.fechaPago || '17/10/2026'}`;
+            } else {
+                seccionComprador.classList.add('hidden');
+                seccionCompra.classList.remove('hidden');
+            }
+
+            document.getElementById('modal-carton').classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-carton').classList.add('hidden');
+        }
+
+        // Filtros
+        function filtrarCartones(filtro) {
+            filtroActual = filtro;
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                if (btn.dataset.filtro === filtro) {
+                    btn.className = "filtro-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition";
+                } else {
+                    btn.className = "filtro-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+            renderizarTablero();
+        }
+
+        // Buscador de Número
+        function buscarNumero() {
+            const input = document.getElementById('input-busqueda').value.trim();
+            const resultado = document.getElementById('resultado-busqueda');
+            if (!input) {
+                resultado.classList.add('hidden');
+                return;
+            }
+            const padNum = input.padStart(3, '0');
+            const encontrado = cartonesData.find(c => c.numeros.includes(padNum));
+            resultado.classList.remove('hidden');
+
+            if (encontrado) {
+                resultado.innerHTML = `✅ El número <b>${padNum}</b> está en el <b>Cartón #${encontrado.numeroCarton}</b> (${encontrado.estado}). <button onclick="abrirModalCarton(${encontrado.id})" class="text-sky-600 underline font-bold ml-1">Abrir cartón</button>`;
+                resultado.className = "text-xs mt-1.5 font-medium text-emerald-700";
+            } else {
+                resultado.textContent = `❌ El número ${padNum} no existe (rango 000-999).`;
+                resultado.className = "text-xs mt-1.5 font-medium text-rose-600";
+            }
+        }
+
+        // Iniciar Pago
+        function iniciarPago() {
+            const nombre = document.getElementById('form-nombre').value.trim();
+            const casa = document.getElementById('form-casa').value.trim();
+            const tel = document.getElementById('form-telefono').value.trim();
+
+            if (!nombre || !casa || !tel) {
+                alert("Por favor completa tu Nombre, Domicilio y Teléfono para reservar.");
+                return;
+            }
+
+            cartonSeleccionado.tempComprador = { vecino: nombre, casa: casa, telefono: tel };
+            cerrarModal();
+            document.getElementById('modal-pago').classList.remove('hidden');
+        }
+
+        function cerrarModalPago() {
+            document.getElementById('modal-pago').classList.add('hidden');
+        }
+
+        function copiarDato(texto, nombreDato) {
+            navigator.clipboard.writeText(texto);
+            alert(`¡${nombreDato} copiado al portapapeles!`);
+        }
+
+        function enviarComprobanteWhatsapp() {
+            if (!cartonSeleccionado || !cartonSeleccionado.tempComprador) return;
+            const c = cartonSeleccionado;
+            const comp = c.tempComprador;
+            const msg = `Hola! Quiero confirmar la compra del *Cartón #${c.numeroCarton}* del Bono Contribución para la Sede Social.%0A%0A` +
+                        `• *Titular:* ${comp.vecino}%0A` +
+                        `• *Domicilio:* ${comp.casa}%0A` +
+                        `• *Teléfono:* ${comp.telefono}%0A` +
+                        `• *Monto:* $3.000%0A%0A` +
+                        `Adjunto el comprobante de transferencia de Mercado Pago 👇`;
+            
+            // Número de WhatsApp del bot oficial
+            window.open(`https://wa.me/5492644863938?text=${msg}`, '_blank');
+        }
+
+        // SIMULADOR DE SORTEO
+        function abrirSimulador() {
+            document.getElementById('modal-simulador').classList.remove('hidden');
+        }
+        function cerrarSimulador() {
+            document.getElementById('modal-simulador').classList.add('hidden');
+        }
+
+        function ejecutarSorteoSimulado() {
+            const bolillasContenedor = document.getElementById('sim-bolillas');
+            const rankingContenedor = document.getElementById('sim-ranking');
+            bolillasContenedor.innerHTML = '';
+            rankingContenedor.innerHTML = '';
+
+            // Extraer 20 números aleatorios sin repetir del 000 al 999
+            const sorteados = new Set();
+            while (sorteados.size < 20) {
+                const n = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+                sorteados.add(n);
+            }
+            const arrSorteados = Array.from(sorteados);
+
+            // Mostrar bolillas
+            arrSorteados.forEach((bol, idx) => {
+                const span = document.createElement('span');
+                span.className = "bg-indigo-600 text-white font-mono font-bold px-2 py-1 rounded text-xs shadow-sm";
+                span.textContent = `${idx + 1}°: ${bol}`;
+                bolillasContenedor.appendChild(span);
+            });
+
+            // Contar aciertos por cartón
+            const ranking = cartonesData.map(c => {
+                const aciertos = c.numeros.filter(n => sorteados.has(n));
+                return {
+                    id: c.id,
+                    numeroCarton: c.numeroCarton,
+                    vecino: c.comprador ? c.comprador.vecino : 'Disponible',
+                    estado: c.estado,
+                    aciertosCount: aciertos.length,
+                    aciertosList: aciertos
+                };
+            }).sort((a, b) => b.aciertosCount - a.aciertosCount);
+
+            // Renderizar ranking
+            ranking.slice(0, 10).forEach((r, idx) => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200";
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="font-black ${idx === 0 ? 'text-amber-500 text-sm' : 'text-slate-400'}">#${idx + 1}</span>
+                        <div>
+                            <span class="font-bold text-slate-800">Cartón #${r.numeroCarton}</span>
+                            <span class="text-slate-500">(${r.vecino})</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">${r.aciertosCount} Aciertos</span>
+                        <span class="block text-[10px] text-slate-400 font-mono mt-0.5">${r.aciertosList.join(' - ') || 'Sin aciertos'}</span>
+                    </div>
+                `;
+                rankingContenedor.appendChild(div);
+            });
+        }
+
+        function resetearSorteoSimulado() {
+            document.getElementById('sim-bolillas').innerHTML = '<span class="text-xs text-slate-400 italic">Presiona "Sortear 20 Números" para comenzar...</span>';
+            document.getElementById('sim-ranking').innerHTML = '<span class="text-slate-400 italic">Los resultados aparecerán aquí tras el sorteo.</span>';
+        }
+
+        // Iniciar
+        document.addEventListener('DOMContentLoaded', cargarDatos);
+    </script>
+</body>
+</html>
