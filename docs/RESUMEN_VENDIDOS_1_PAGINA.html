@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Números Vendidos - Barrio Carolina II</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 6mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background: #e2e8f0;
+            color: #0f172a;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .sheet {
+            background: #ffffff;
+            max-width: 900px;
+            margin: 12px auto;
+            padding: 10px 12px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+            border-radius: 6px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid #1e3a8a;
+            padding-bottom: 4px;
+            margin-bottom: 5px;
+            min-height: 11mm;
+        }
+        .header-left h1 {
+            font-size: 10.5pt;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: 0.2px;
+            line-height: 1.15;
+        }
+        .header-left p {
+            font-size: 7.5pt;
+            color: #475569;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 7.5pt;
+            color: #1e3a8a;
+            white-space: nowrap;
+        }
+        .header-stats strong.total {
+            color: #047857;
+            font-size: 8.5pt;
+            font-weight: 800;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5mm;
+            align-items: start;
+        }
+        .col-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 7.2pt;
+            line-height: 1.15;
+        }
+        .col-table thead th {
+            background: #1e3a8a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 2px 3px;
+            text-align: left;
+            border: 0.5px solid #1e3a8a;
+            font-size: 7pt;
+        }
+        .col-table thead th.num {
+            width: 24px;
+            text-align: center;
+        }
+        .col-table tbody td {
+            padding: 1px 3px;
+            border: 0.5px solid #cbd5e1;
+            vertical-align: middle;
+        }
+        .col-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .col-table tbody td.num {
+            width: 24px;
+            text-align: center;
+            font-family: Consolas, 'Courier New', monospace;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .col-table tbody td.name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #0f172a;
+        }
+        .col-table tbody tr.empty-row td {
+            border-color: #e2e8f0;
+            background: #ffffff;
+        }
+        .footer {
+            margin-top: 5px;
+            padding-top: 4px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .footer .recaudacion {
+            color: #047857;
+            font-size: 8.5pt;
+        }
+        .print-btn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
+            z-index: 100;
+        }
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .sheet {
+                width: 198mm;
+                max-width: 198mm;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Imprimir / Guardar en 1 Página</button>
+
+    <div class="sheet">
+        <header class="header">
+            <div class="header-left">
+                <h1>BONO CONTRIBUCIÓN SEDE SOCIAL - BARRIO CAROLINA II</h1>
+                <p>Resumen de Números Vendidos (Orden Numérico)</p>
+            </div>
+            <div class="header-stats">
+                <span><strong>262</strong> Números Vendidos</span>
+                <span>·</span>
+                <span>Valor: <strong>$3.000</strong></span>
+                <span>·</span>
+                <span>TOTAL RECAUDADO: <strong class="total">$786.000</strong></span>
+            </div>
+        </header>
+
+        <div class="grid">
+            
+        <table class="col-table">
+            <thead>
+                <tr>
+                    <th class="num">N°</th>
+                    <th class="name">Nombre</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="num">000</td><td class="name" title="Juan Fernández">Juan Fernández</td></tr>
+<tr><td class="num">001</td><td class="name" title="Natalia Cosentino">Natalia Cosentino</td></tr>
+<tr><td class="num">002</td><td class="name" title="Claudia la Mattina">Claudia la Mattina</td></tr>
+<tr><td class="num">003</td><td class="name" title="Natalia Cosentino">Natalia Cosentino</td></tr>
+<tr><td class="num">004</td><td class="name" title="Gringo Serenísima">Gringo Serenísima</td></tr>
+<tr><td class="num">005</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">006</td><td class="name" title="Irma Alonso">Irma Alonso</td></tr>
+<tr><td class="num">007</td><td class="name" title="Gilda Guarneri">Gilda Guarneri</td></tr>
+<tr><td class="num">008</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">009</td><td class="name" title="Ponce María">Ponce María</td></tr>
+<tr><td class="num">010</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">011</td><td class="name" title="Beatriz">Beatriz</td></tr>
+<tr><td class="num">012</td><td class="name" title="Emirena Latorre">Emirena Latorre</td></tr>
+<tr><td class="num">013</td><td class="name" title="María Eugenia Landa">María Eugenia Landa</td></tr>
+<tr><td class="num">014</td><td class="name" title="Claudia Echevarria">Claudia Echevarria</td></tr>
+<tr><td class="num">015</td><td class="name" title="Fernanda Alvarez">Fernanda Alvarez</td></tr>
+<tr><td class="num">016</td><td class="name" title="Ballario Rubén">Ballario Rubén</td></tr>
+<tr><td class="num">017</td><td class="name" title="Juan Pablo Ariza">Juan Pablo Ariza</td></tr>
+<tr><td class="num">018</td><td class="name" title="Daniela Montesino">Daniela Montesino</td></tr>
+<tr><td class="num">019</td><td class="name" title="Guillermo Purdham">Guillermo Purdham</td></tr>
+<tr><td class="num">020</td><td class="name" title="Diego Fernandez">Diego Fernandez</td></tr>
+<tr><td class="num">021</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">022</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">023</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">024</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">025</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">026</td><td class="name" title="Ana Belén Fiorentino">Ana Belén Fiorentino</td></tr>
+<tr><td class="num">027</td><td class="name" title="Maria Jose de los Rios">Maria Jose de los Rios</td></tr>
+<tr><td class="num">028</td><td class="name" title="Liliana Giuliani">Liliana Giuliani</td></tr>
+<tr><td class="num">029</td><td class="name" title="Claudia Echevarria">Claudia Echevarria</td></tr>
+<tr><td class="num">031</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">032</td><td class="name" title="Romeo Guarneri">Romeo Guarneri</td></tr>
+<tr><td class="num">033</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">034</td><td class="name" title="Estella">Estella</td></tr>
+<tr><td class="num">036</td><td class="name" title="Darío Muñoz">Darío Muñoz</td></tr>
+<tr><td class="num">037</td><td class="name" title="Mariana Ruiz">Mariana Ruiz</td></tr>
+<tr><td class="num">038</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">039</td><td class="name" title="Eva Sombra">Eva Sombra</td></tr>
+<tr><td class="num">040</td><td class="name" title="Alberto García">Alberto García</td></tr>
+<tr><td class="num">041</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">042</td><td class="name" title="Victoria de la Vega">Victoria de la Vega</td></tr>
+<tr><td class="num">043</td><td class="name" title="Emmanuel Campo">Emmanuel Campo</td></tr>
+<tr><td class="num">044</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">045</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">046</td><td class="name" title="Gimeni">Gimeni</td></tr>
+<tr><td class="num">047</td><td class="name" title="Barbara Claudia Echevarria">Barbara Claudia Echevarria</td></tr>
+<tr><td class="num">048</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">049</td><td class="name" title="Victoria Muscatelo">Victoria Muscatelo</td></tr>
+<tr><td class="num">050</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">051</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">052</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">053</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">054</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">055</td><td class="name" title="Victoria de la Vega">Victoria de la Vega</td></tr>
+<tr><td class="num">056</td><td class="name" title="Diego Fernandez">Diego Fernandez</td></tr>
+<tr><td class="num">057</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">059</td><td class="name" title="Purdham Guillermo">Purdham Guillermo</td></tr>
+<tr><td class="num">060</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">061</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">062</td><td class="name" title="Bettina Marzano">Bettina Marzano</td></tr>
+<tr><td class="num">063</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">066</td><td class="name" title="Lorrna Rubilar">Lorrna Rubilar</td></tr>
+<tr><td class="num">068</td><td class="name" title="Fernando Moyano">Fernando Moyano</td></tr>
+<tr><td class="num">069</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">070</td><td class="name" title="Ma José de Oro">Ma José de Oro</td></tr>
+<tr><td class="num">071</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+            </tbody>
+        </table>
+
+        <table class="col-table">
+            <thead>
+                <tr>
+                    <th class="num">N°</th>
+                    <th class="name">Nombre</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="num">072</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">073</td><td class="name" title="Purdham Guillermo">Purdham Guillermo</td></tr>
+<tr><td class="num">074</td><td class="name" title="Laura Mercado">Laura Mercado</td></tr>
+<tr><td class="num">076</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">077</td><td class="name" title="Ana Plana">Ana Plana</td></tr>
+<tr><td class="num">078</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">079</td><td class="name" title="Carolina Meschini">Carolina Meschini</td></tr>
+<tr><td class="num">080</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">081</td><td class="name" title="Maria Euhenia Igualada">Maria Euhenia Igualada</td></tr>
+<tr><td class="num">083</td><td class="name" title="Paola Pérez">Paola Pérez</td></tr>
+<tr><td class="num">084</td><td class="name" title="Ana Pizarro">Ana Pizarro</td></tr>
+<tr><td class="num">085</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">086</td><td class="name" title="Lorena Rubilar">Lorena Rubilar</td></tr>
+<tr><td class="num">087</td><td class="name" title="Jorge Astorga">Jorge Astorga</td></tr>
+<tr><td class="num">088</td><td class="name" title="Emirena Latorre">Emirena Latorre</td></tr>
+<tr><td class="num">089</td><td class="name" title="Tel. 2645108291 (C.214)">Tel. 2645108291 (C.214)</td></tr>
+<tr><td class="num">090</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">091</td><td class="name" title="Ana Pizarro">Ana Pizarro</td></tr>
+<tr><td class="num">092</td><td class="name" title="Acosta Milagro">Acosta Milagro</td></tr>
+<tr><td class="num">093</td><td class="name" title="Estella">Estella</td></tr>
+<tr><td class="num">094</td><td class="name" title="Lirena Rubilar">Lirena Rubilar</td></tr>
+<tr><td class="num">096</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">097</td><td class="name" title="Fernando Matus">Fernando Matus</td></tr>
+<tr><td class="num">099</td><td class="name" title="Romeo Guarneri">Romeo Guarneri</td></tr>
+<tr><td class="num">100</td><td class="name" title="Gladys Rubiño">Gladys Rubiño</td></tr>
+<tr><td class="num">102</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">104</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">107</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">108</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">111</td><td class="name" title="Masciocchi María Cecilia">Masciocchi María Cecilia</td></tr>
+<tr><td class="num">112</td><td class="name" title="Lorena Parra">Lorena Parra</td></tr>
+<tr><td class="num">113</td><td class="name" title="Lorena Parra">Lorena Parra</td></tr>
+<tr><td class="num">114</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">115</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">117</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">118</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">120</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">122</td><td class="name" title="Máximo Sovaca">Máximo Sovaca</td></tr>
+<tr><td class="num">123</td><td class="name" title="Jorge Echegaray">Jorge Echegaray</td></tr>
+<tr><td class="num">124</td><td class="name" title="Estela">Estela</td></tr>
+<tr><td class="num">125</td><td class="name" title="Cecilia Radi">Cecilia Radi</td></tr>
+<tr><td class="num">126</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">127</td><td class="name" title="Graciela Cruz">Graciela Cruz</td></tr>
+<tr><td class="num">128</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">129</td><td class="name" title="Agata Marzano">Agata Marzano</td></tr>
+<tr><td class="num">130</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">131</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">133</td><td class="name" title="Alejandro Beja">Alejandro Beja</td></tr>
+<tr><td class="num">142</td><td class="name" title="Andrea Suvire">Andrea Suvire</td></tr>
+<tr><td class="num">143</td><td class="name" title="Purdham Guillermo">Purdham Guillermo</td></tr>
+<tr><td class="num">144</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">148</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">150</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">152</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">153</td><td class="name" title="Ivan Maximiliano Rey Miles">Ivan Maximiliano Rey Miles</td></tr>
+<tr><td class="num">154</td><td class="name" title="Victoria Muscatelo">Victoria Muscatelo</td></tr>
+<tr><td class="num">155</td><td class="name" title="Danielbarud">Danielbarud</td></tr>
+<tr><td class="num">163</td><td class="name" title="Ivan Maximiliano Rey Miles">Ivan Maximiliano Rey Miles</td></tr>
+<tr><td class="num">164</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">171</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">172</td><td class="name" title="Alejandro Beja">Alejandro Beja</td></tr>
+<tr><td class="num">173</td><td class="name" title="Mariana Ruiz">Mariana Ruiz</td></tr>
+<tr><td class="num">174</td><td class="name" title="Laura Mercado">Laura Mercado</td></tr>
+<tr><td class="num">177</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">182</td><td class="name" title="Paola Pérez">Paola Pérez</td></tr>
+<tr><td class="num">184</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+            </tbody>
+        </table>
+
+        <table class="col-table">
+            <thead>
+                <tr>
+                    <th class="num">N°</th>
+                    <th class="name">Nombre</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="num">186</td><td class="name" title="Paola Pérez">Paola Pérez</td></tr>
+<tr><td class="num">188</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">191</td><td class="name" title="María Eugenia Igualada">María Eugenia Igualada</td></tr>
+<tr><td class="num">200</td><td class="name" title="Diego Fernandez">Diego Fernandez</td></tr>
+<tr><td class="num">201</td><td class="name" title="Victoria Muscatelo">Victoria Muscatelo</td></tr>
+<tr><td class="num">204</td><td class="name" title="Laura Mercado">Laura Mercado</td></tr>
+<tr><td class="num">210</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">211</td><td class="name" title="Denise Calvo">Denise Calvo</td></tr>
+<tr><td class="num">212</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">213</td><td class="name" title="Cristina de Vita">Cristina de Vita</td></tr>
+<tr><td class="num">214</td><td class="name" title="Riveros Teresita">Riveros Teresita</td></tr>
+<tr><td class="num">219</td><td class="name" title="Liliana Giuliani">Liliana Giuliani</td></tr>
+<tr><td class="num">220</td><td class="name" title="Alejandro Beja">Alejandro Beja</td></tr>
+<tr><td class="num">221</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">222</td><td class="name" title="Valeria Montes">Valeria Montes</td></tr>
+<tr><td class="num">223</td><td class="name" title="Sara Ripoll">Sara Ripoll</td></tr>
+<tr><td class="num">225</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">226</td><td class="name" title="Sofía Trigo">Sofía Trigo</td></tr>
+<tr><td class="num">227</td><td class="name" title="Noelia de la Precilla">Noelia de la Precilla</td></tr>
+<tr><td class="num">228</td><td class="name" title="Celina Ramella">Celina Ramella</td></tr>
+<tr><td class="num">229</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">242</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">243</td><td class="name" title="Yanina Guarneri">Yanina Guarneri</td></tr>
+<tr><td class="num">248</td><td class="name" title="Andrea Alonso">Andrea Alonso</td></tr>
+<tr><td class="num">249</td><td class="name" title="Paola Pérez">Paola Pérez</td></tr>
+<tr><td class="num">251</td><td class="name" title="Elizabeth Mora">Elizabeth Mora</td></tr>
+<tr><td class="num">252</td><td class="name" title="Jorge Echegaray">Jorge Echegaray</td></tr>
+<tr><td class="num">255</td><td class="name" title="Cecilia Radi">Cecilia Radi</td></tr>
+<tr><td class="num">256</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">259</td><td class="name" title="Cecilia Radi">Cecilia Radi</td></tr>
+<tr><td class="num">264</td><td class="name" title="Ana Pizarro">Ana Pizarro</td></tr>
+<tr><td class="num">271</td><td class="name" title="Cecilia Radi">Cecilia Radi</td></tr>
+<tr><td class="num">274</td><td class="name" title="Cynthia Mirarchi">Cynthia Mirarchi</td></tr>
+<tr><td class="num">280</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">282</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">283</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">284</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">285</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">286</td><td class="name" title="Daniel Nobleza">Daniel Nobleza</td></tr>
+<tr><td class="num">287</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">288</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">295</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">301</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">310</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">314</td><td class="name" title="Camila Tommasini">Camila Tommasini</td></tr>
+<tr><td class="num">315</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">321</td><td class="name" title="Guillermo Purdham">Guillermo Purdham</td></tr>
+<tr><td class="num">323</td><td class="name" title="Sara Ripoll">Sara Ripoll</td></tr>
+<tr><td class="num">328</td><td class="name" title="Marcelo Ivancik">Marcelo Ivancik</td></tr>
+<tr><td class="num">333</td><td class="name" title="Laura Mercado">Laura Mercado</td></tr>
+<tr><td class="num">344</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">348</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">355</td><td class="name" title="Mary Oyola">Mary Oyola</td></tr>
+<tr><td class="num">357</td><td class="name" title="Victor Gerardo Rodriguez">Victor Gerardo Rodriguez</td></tr>
+<tr><td class="num">368</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">371</td><td class="name" title="Rosa María">Rosa María</td></tr>
+<tr><td class="num">374</td><td class="name" title="Cynthia Mirarchi">Cynthia Mirarchi</td></tr>
+<tr><td class="num">377</td><td class="name" title="Lucía Pizarro">Lucía Pizarro</td></tr>
+<tr><td class="num">383</td><td class="name" title="Me C14">Me C14</td></tr>
+<tr><td class="num">386</td><td class="name" title="Hugo Moreno">Hugo Moreno</td></tr>
+<tr><td class="num">388</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">390</td><td class="name" title="Miriam Lujan">Miriam Lujan</td></tr>
+<tr><td class="num">400</td><td class="name" title="Natalia Cosentjno">Natalia Cosentjno</td></tr>
+<tr><td class="num">402</td><td class="name" title="Mercedes Páez">Mercedes Páez</td></tr>
+<tr><td class="num">406</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">407</td><td class="name" title="Sofía Trigo">Sofía Trigo</td></tr>
+            </tbody>
+        </table>
+
+        <table class="col-table">
+            <thead>
+                <tr>
+                    <th class="num">N°</th>
+                    <th class="name">Nombre</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="num">416</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">418</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">419</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">428</td><td class="name" title="Ana Pizarro">Ana Pizarro</td></tr>
+<tr><td class="num">469</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">481</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">488</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">489</td><td class="name" title="Juan Facundo Reible">Juan Facundo Reible</td></tr>
+<tr><td class="num">494</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">499</td><td class="name" title="Cecilia Radi">Cecilia Radi</td></tr>
+<tr><td class="num">500</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">507</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">508</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">509</td><td class="name" title="Jimena Fernández">Jimena Fernández</td></tr>
+<tr><td class="num">510</td><td class="name" title="Liliana Giuliani">Liliana Giuliani</td></tr>
+<tr><td class="num">513</td><td class="name" title="Daniela Fernández">Daniela Fernández</td></tr>
+<tr><td class="num">519</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">527</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">530</td><td class="name" title="Susana Lopez">Susana Lopez</td></tr>
+<tr><td class="num">532</td><td class="name" title="Mariano Coco">Mariano Coco</td></tr>
+<tr><td class="num">555</td><td class="name" title="Claudio Ruiz">Claudio Ruiz</td></tr>
+<tr><td class="num">578</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">584</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">586</td><td class="name" title="Mariela Garcia">Mariela Garcia</td></tr>
+<tr><td class="num">607</td><td class="name" title="Jeremías Ripoll">Jeremías Ripoll</td></tr>
+<tr><td class="num">622</td><td class="name" title="Mariela Garcia">Mariela Garcia</td></tr>
+<tr><td class="num">627</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">629</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">667</td><td class="name" title="Cecilia Fiorentino">Cecilia Fiorentino</td></tr>
+<tr><td class="num">680</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">681</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">689</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">707</td><td class="name" title="Daniela Montesino">Daniela Montesino</td></tr>
+<tr><td class="num">714</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">717</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">719</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">747</td><td class="name" title="Rodriguez Maria Isabel">Rodriguez Maria Isabel</td></tr>
+<tr><td class="num">748</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">759</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">765</td><td class="name" title="Paola Pérez">Paola Pérez</td></tr>
+<tr><td class="num">767</td><td class="name" title="Mariela Garcia">Mariela Garcia</td></tr>
+<tr><td class="num">768</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">777</td><td class="name" title="Valeria Montes">Valeria Montes</td></tr>
+<tr><td class="num">798</td><td class="name" title="Lorena Guarneri">Lorena Guarneri</td></tr>
+<tr><td class="num">800</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">812</td><td class="name" title="Pablo Galdeano Rodríguez">Pablo Galdeano Rodríguez</td></tr>
+<tr><td class="num">823</td><td class="name" title="Victoria">Victoria</td></tr>
+<tr><td class="num">839</td><td class="name" title="Estela Navas">Estela Navas</td></tr>
+<tr><td class="num">845</td><td class="name" title="Gladys Rubiño">Gladys Rubiño</td></tr>
+<tr><td class="num">861</td><td class="name" title="Alejandro Berrios">Alejandro Berrios</td></tr>
+<tr><td class="num">880</td><td class="name" title="Maria Eugenia Igualada">Maria Eugenia Igualada</td></tr>
+<tr><td class="num">888</td><td class="name" title="Lucia Salinas">Lucia Salinas</td></tr>
+<tr><td class="num">892</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">893</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">894</td><td class="name" title="Cecilia Fiorentino">Cecilia Fiorentino</td></tr>
+<tr><td class="num">904</td><td class="name" title="Mariela Bustos">Mariela Bustos</td></tr>
+<tr><td class="num">927</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">965</td><td class="name" title="Alejandro Berrios">Alejandro Berrios</td></tr>
+<tr><td class="num">974</td><td class="name" title="Juan Ginestar">Juan Ginestar</td></tr>
+<tr><td class="num">982</td><td class="name" title="Daniel Barud">Daniel Barud</td></tr>
+<tr><td class="num">989</td><td class="name" title="Juan Facundo Reible">Juan Facundo Reible</td></tr>
+<tr><td class="num">993</td><td class="name" title="Daniela Andreoni López">Daniela Andreoni López</td></tr>
+<tr><td class="num">996</td><td class="name" title="Gimeno">Gimeno</td></tr>
+<tr><td class="num">999</td><td class="name" title="Mariela Garcia">Mariela Garcia</td></tr>
+<tr class="empty-row"><td class="num">&nbsp;</td><td class="name">&nbsp;</td></tr>
+<tr class="empty-row"><td class="num">&nbsp;</td><td class="name">&nbsp;</td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <footer class="footer">
+            <span>Total: 262 números vendidos</span>
+            <span class="recaudacion">Recaudación Total: $786.000</span>
+        </footer>
+    </div>
+</body>
+</html>
