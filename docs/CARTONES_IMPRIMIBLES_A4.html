@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Cartones Imprimibles A4 - Barrio Carolina II</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 6mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background: #e2e8f0;
+            color: #0f172a;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .page {
+            width: 198mm;
+            height: 280mm;
+            margin: 12px auto;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+            page-break-after: always;
+            break-after: page;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+        .cut-cell {
+            width: 99mm;
+            height: 56mm;
+            padding: 2.2mm;
+            position: relative;
+            border-right: 1px dashed #94a3b8;
+            border-bottom: 1px dashed #94a3b8;
+        }
+        .cut-cell.first-row {
+            border-top: 1px dashed #94a3b8;
+        }
+        .cut-cell.first-col {
+            border-left: 1px dashed #94a3b8;
+        }
+        .scissors {
+            position: absolute;
+            top: -5px;
+            left: 2px;
+            font-size: 7pt;
+            color: #64748b;
+            line-height: 1;
+            background: #ffffff;
+            padding: 0 1px;
+        }
+        .card {
+            border: 1.5px solid #1e3a8a;
+            border-radius: 4px;
+            padding: 2mm 2.8mm;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2mm;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 1.2mm;
+        }
+        .brand {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .brand .sub {
+            font-size: 6.2pt;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.3px;
+            line-height: 1.1;
+        }
+        .brand .title {
+            font-size: 8.6pt;
+            font-weight: 900;
+            color: #1e3a8a;
+            line-height: 1.15;
+        }
+        .brand .title small {
+            font-size: 6.2pt;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .carton-badge {
+            background: #1e3a8a;
+            color: #ffffff;
+            font-size: 9pt;
+            font-weight: 900;
+            padding: 1.2mm 2.4mm;
+            border-radius: 3px;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5mm;
+            margin: 1mm 0;
+        }
+        .num-box {
+            height: 11.2mm;
+            border: 1.2px solid #1e293b;
+            border-radius: 3px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 13pt;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 6.2pt;
+            font-weight: 600;
+            color: #334155;
+            padding-top: 0.6mm;
+            white-space: nowrap;
+        }
+        .print-btn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 11px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
+            z-index: 100;
+        }
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Imprimir 100 Cartones (10 Hojas A4)</button>
+    
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 001</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">165</div><div class="num-box">189</div><div class="num-box">299</div><div class="num-box">347</div><div class="num-box">402</div><div class="num-box">597</div><div class="num-box">629</div><div class="num-box">701</div><div class="num-box">739</div><div class="num-box">823</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 002</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">050</div><div class="num-box">144</div><div class="num-box">265</div><div class="num-box">544</div><div class="num-box">610</div><div class="num-box">706</div><div class="num-box">758</div><div class="num-box">762</div><div class="num-box">765</div><div class="num-box">887</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 003</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">036</div><div class="num-box">308</div><div class="num-box">332</div><div class="num-box">563</div><div class="num-box">569</div><div class="num-box">600</div><div class="num-box">669</div><div class="num-box">678</div><div class="num-box">948</div><div class="num-box">995</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 004</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">028</div><div class="num-box">054</div><div class="num-box">135</div><div class="num-box">241</div><div class="num-box">249</div><div class="num-box">324</div><div class="num-box">398</div><div class="num-box">547</div><div class="num-box">772</div><div class="num-box">824</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 005</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">094</div><div class="num-box">095</div><div class="num-box">108</div><div class="num-box">120</div><div class="num-box">167</div><div class="num-box">581</div><div class="num-box">596</div><div class="num-box">606</div><div class="num-box">800</div><div class="num-box">848</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 006</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">016</div><div class="num-box">142</div><div class="num-box">180</div><div class="num-box">185</div><div class="num-box">787</div><div class="num-box">795</div><div class="num-box">851</div><div class="num-box">854</div><div class="num-box">889</div><div class="num-box">897</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 007</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">064</div><div class="num-box">225</div><div class="num-box">243</div><div class="num-box">614</div><div class="num-box">616</div><div class="num-box">655</div><div class="num-box">670</div><div class="num-box">709</div><div class="num-box">837</div><div class="num-box">905</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 008</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">025</div><div class="num-box">158</div><div class="num-box">162</div><div class="num-box">274</div><div class="num-box">454</div><div class="num-box">593</div><div class="num-box">635</div><div class="num-box">705</div><div class="num-box">818</div><div class="num-box">924</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 009</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">360</div><div class="num-box">407</div><div class="num-box">452</div><div class="num-box">504</div><div class="num-box">526</div><div class="num-box">643</div><div class="num-box">649</div><div class="num-box">831</div><div class="num-box">832</div><div class="num-box">907</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 010</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">112</div><div class="num-box">166</div><div class="num-box">320</div><div class="num-box">351</div><div class="num-box">382</div><div class="num-box">385</div><div class="num-box">517</div><div class="num-box">565</div><div class="num-box">811</div><div class="num-box">956</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 011</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">004</div><div class="num-box">014</div><div class="num-box">170</div><div class="num-box">386</div><div class="num-box">467</div><div class="num-box">487</div><div class="num-box">511</div><div class="num-box">556</div><div class="num-box">735</div><div class="num-box">859</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 012</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">048</div><div class="num-box">279</div><div class="num-box">343</div><div class="num-box">512</div><div class="num-box">524</div><div class="num-box">533</div><div class="num-box">590</div><div class="num-box">808</div><div class="num-box">982</div><div class="num-box">992</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 013</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">023</div><div class="num-box">149</div><div class="num-box">193</div><div class="num-box">245</div><div class="num-box">408</div><div class="num-box">763</div><div class="num-box">767</div><div class="num-box">770</div><div class="num-box">892</div><div class="num-box">994</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 014</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">104</div><div class="num-box">211</div><div class="num-box">377</div><div class="num-box">415</div><div class="num-box">537</div><div class="num-box">553</div><div class="num-box">632</div><div class="num-box">648</div><div class="num-box">690</div><div class="num-box">769</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 015</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">071</div><div class="num-box">076</div><div class="num-box">234</div><div class="num-box">439</div><div class="num-box">508</div><div class="num-box">509</div><div class="num-box">684</div><div class="num-box">753</div><div class="num-box">934</div><div class="num-box">944</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 016</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">132</div><div class="num-box">161</div><div class="num-box">198</div><div class="num-box">300</div><div class="num-box">361</div><div class="num-box">421</div><div class="num-box">742</div><div class="num-box">786</div><div class="num-box">923</div><div class="num-box">984</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 017</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">100</div><div class="num-box">383</div><div class="num-box">395</div><div class="num-box">481</div><div class="num-box">566</div><div class="num-box">722</div><div class="num-box">822</div><div class="num-box">932</div><div class="num-box">942</div><div class="num-box">990</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 018</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">032</div><div class="num-box">099</div><div class="num-box">105</div><div class="num-box">109</div><div class="num-box">462</div><div class="num-box">501</div><div class="num-box">561</div><div class="num-box">636</div><div class="num-box">774</div><div class="num-box">798</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 019</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">181</div><div class="num-box">194</div><div class="num-box">380</div><div class="num-box">391</div><div class="num-box">539</div><div class="num-box">578</div><div class="num-box">598</div><div class="num-box">680</div><div class="num-box">756</div><div class="num-box">789</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 020</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">086</div><div class="num-box">129</div><div class="num-box">233</div><div class="num-box">309</div><div class="num-box">471</div><div class="num-box">521</div><div class="num-box">532</div><div class="num-box">580</div><div class="num-box">707</div><div class="num-box">801</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 021</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">103</div><div class="num-box">176</div><div class="num-box">290</div><div class="num-box">746</div><div class="num-box">825</div><div class="num-box">886</div><div class="num-box">930</div><div class="num-box">945</div><div class="num-box">958</div><div class="num-box">972</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 022</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">196</div><div class="num-box">214</div><div class="num-box">284</div><div class="num-box">367</div><div class="num-box">465</div><div class="num-box">507</div><div class="num-box">522</div><div class="num-box">810</div><div class="num-box">830</div><div class="num-box">870</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 023</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">057</div><div class="num-box">186</div><div class="num-box">192</div><div class="num-box">331</div><div class="num-box">358</div><div class="num-box">469</div><div class="num-box">490</div><div class="num-box">492</div><div class="num-box">519</div><div class="num-box">855</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 024</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">117</div><div class="num-box">143</div><div class="num-box">171</div><div class="num-box">336</div><div class="num-box">453</div><div class="num-box">484</div><div class="num-box">679</div><div class="num-box">902</div><div class="num-box">953</div><div class="num-box">975</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 025</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">060</div><div class="num-box">096</div><div class="num-box">261</div><div class="num-box">291</div><div class="num-box">365</div><div class="num-box">449</div><div class="num-box">551</div><div class="num-box">623</div><div class="num-box">816</div><div class="num-box">817</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 026</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">266</div><div class="num-box">316</div><div class="num-box">335</div><div class="num-box">414</div><div class="num-box">541</div><div class="num-box">651</div><div class="num-box">712</div><div class="num-box">748</div><div class="num-box">828</div><div class="num-box">917</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 027</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">024</div><div class="num-box">114</div><div class="num-box">552</div><div class="num-box">583</div><div class="num-box">620</div><div class="num-box">768</div><div class="num-box">783</div><div class="num-box">916</div><div class="num-box">926</div><div class="num-box">976</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 028</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">077</div><div class="num-box">098</div><div class="num-box">190</div><div class="num-box">283</div><div class="num-box">370</div><div class="num-box">381</div><div class="num-box">479</div><div class="num-box">574</div><div class="num-box">723</div><div class="num-box">738</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 029</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">045</div><div class="num-box">093</div><div class="num-box">131</div><div class="num-box">264</div><div class="num-box">285</div><div class="num-box">531</div><div class="num-box">685</div><div class="num-box">759</div><div class="num-box">826</div><div class="num-box">986</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 030</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">046</div><div class="num-box">079</div><div class="num-box">182</div><div class="num-box">368</div><div class="num-box">425</div><div class="num-box">480</div><div class="num-box">618</div><div class="num-box">694</div><div class="num-box">815</div><div class="num-box">840</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 031</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">051</div><div class="num-box">346</div><div class="num-box">352</div><div class="num-box">387</div><div class="num-box">432</div><div class="num-box">451</div><div class="num-box">545</div><div class="num-box">603</div><div class="num-box">757</div><div class="num-box">799</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 032</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">047</div><div class="num-box">121</div><div class="num-box">123</div><div class="num-box">169</div><div class="num-box">256</div><div class="num-box">303</div><div class="num-box">588</div><div class="num-box">740</div><div class="num-box">775</div><div class="num-box">804</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 033</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">006</div><div class="num-box">015</div><div class="num-box">055</div><div class="num-box">345</div><div class="num-box">396</div><div class="num-box">404</div><div class="num-box">431</div><div class="num-box">575</div><div class="num-box">646</div><div class="num-box">899</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 034</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">000</div><div class="num-box">075</div><div class="num-box">366</div><div class="num-box">394</div><div class="num-box">406</div><div class="num-box">477</div><div class="num-box">611</div><div class="num-box">668</div><div class="num-box">834</div><div class="num-box">893</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 035</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">231</div><div class="num-box">236</div><div class="num-box">280</div><div class="num-box">329</div><div class="num-box">540</div><div class="num-box">615</div><div class="num-box">666</div><div class="num-box">718</div><div class="num-box">872</div><div class="num-box">929</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 036</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">042</div><div class="num-box">070</div><div class="num-box">126</div><div class="num-box">145</div><div class="num-box">208</div><div class="num-box">217</div><div class="num-box">227</div><div class="num-box">298</div><div class="num-box">486</div><div class="num-box">857</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 037</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">074</div><div class="num-box">204</div><div class="num-box">323</div><div class="num-box">448</div><div class="num-box">493</div><div class="num-box">639</div><div class="num-box">656</div><div class="num-box">869</div><div class="num-box">880</div><div class="num-box">898</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 038</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">019</div><div class="num-box">027</div><div class="num-box">134</div><div class="num-box">195</div><div class="num-box">356</div><div class="num-box">413</div><div class="num-box">667</div><div class="num-box">962</div><div class="num-box">969</div><div class="num-box">993</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 039</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">141</div><div class="num-box">206</div><div class="num-box">489</div><div class="num-box">494</div><div class="num-box">682</div><div class="num-box">809</div><div class="num-box">814</div><div class="num-box">885</div><div class="num-box">921</div><div class="num-box">966</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 040</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">058</div><div class="num-box">092</div><div class="num-box">270</div><div class="num-box">304</div><div class="num-box">399</div><div class="num-box">548</div><div class="num-box">599</div><div class="num-box">631</div><div class="num-box">642</div><div class="num-box">961</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 041</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">061</div><div class="num-box">118</div><div class="num-box">205</div><div class="num-box">455</div><div class="num-box">460</div><div class="num-box">549</div><div class="num-box">752</div><div class="num-box">819</div><div class="num-box">954</div><div class="num-box">974</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 042</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">031</div><div class="num-box">091</div><div class="num-box">128</div><div class="num-box">273</div><div class="num-box">310</div><div class="num-box">344</div><div class="num-box">555</div><div class="num-box">691</div><div class="num-box">820</div><div class="num-box">906</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 043</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">013</div><div class="num-box">085</div><div class="num-box">178</div><div class="num-box">200</div><div class="num-box">272</div><div class="num-box">276</div><div class="num-box">314</div><div class="num-box">341</div><div class="num-box">373</div><div class="num-box">699</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 044</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">084</div><div class="num-box">087</div><div class="num-box">133</div><div class="num-box">202</div><div class="num-box">363</div><div class="num-box">369</div><div class="num-box">491</div><div class="num-box">523</div><div class="num-box">525</div><div class="num-box">673</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 045</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">017</div><div class="num-box">238</div><div class="num-box">289</div><div class="num-box">295</div><div class="num-box">461</div><div class="num-box">714</div><div class="num-box">853</div><div class="num-box">861</div><div class="num-box">910</div><div class="num-box">949</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 046</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">012</div><div class="num-box">066</div><div class="num-box">337</div><div class="num-box">384</div><div class="num-box">390</div><div class="num-box">503</div><div class="num-box">505</div><div class="num-box">766</div><div class="num-box">865</div><div class="num-box">997</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 047</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">163</div><div class="num-box">221</div><div class="num-box">228</div><div class="num-box">420</div><div class="num-box">711</div><div class="num-box">790</div><div class="num-box">836</div><div class="num-box">873</div><div class="num-box">959</div><div class="num-box">967</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 048</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">067</div><div class="num-box">235</div><div class="num-box">252</div><div class="num-box">427</div><div class="num-box">496</div><div class="num-box">592</div><div class="num-box">675</div><div class="num-box">729</div><div class="num-box">751</div><div class="num-box">911</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 049</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">078</div><div class="num-box">155</div><div class="num-box">212</div><div class="num-box">286</div><div class="num-box">498</div><div class="num-box">554</div><div class="num-box">621</div><div class="num-box">708</div><div class="num-box">908</div><div class="num-box">965</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 050</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">026</div><div class="num-box">327</div><div class="num-box">619</div><div class="num-box">652</div><div class="num-box">665</div><div class="num-box">688</div><div class="num-box">692</div><div class="num-box">749</div><div class="num-box">839</div><div class="num-box">896</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 051</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">115</div><div class="num-box">138</div><div class="num-box">559</div><div class="num-box">605</div><div class="num-box">650</div><div class="num-box">674</div><div class="num-box">760</div><div class="num-box">845</div><div class="num-box">884</div><div class="num-box">895</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 052</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">011</div><div class="num-box">035</div><div class="num-box">240</div><div class="num-box">340</div><div class="num-box">571</div><div class="num-box">744</div><div class="num-box">771</div><div class="num-box">785</div><div class="num-box">920</div><div class="num-box">955</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 053</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">089</div><div class="num-box">315</div><div class="num-box">400</div><div class="num-box">419</div><div class="num-box">612</div><div class="num-box">813</div><div class="num-box">890</div><div class="num-box">922</div><div class="num-box">925</div><div class="num-box">999</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 054</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">213</div><div class="num-box">430</div><div class="num-box">458</div><div class="num-box">516</div><div class="num-box">579</div><div class="num-box">689</div><div class="num-box">796</div><div class="num-box">812</div><div class="num-box">878</div><div class="num-box">915</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 055</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">010</div><div class="num-box">137</div><div class="num-box">306</div><div class="num-box">518</div><div class="num-box">535</div><div class="num-box">624</div><div class="num-box">630</div><div class="num-box">871</div><div class="num-box">912</div><div class="num-box">968</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 056</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">021</div><div class="num-box">059</div><div class="num-box">160</div><div class="num-box">230</div><div class="num-box">271</div><div class="num-box">444</div><div class="num-box">568</div><div class="num-box">638</div><div class="num-box">713</div><div class="num-box">717</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 057</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">052</div><div class="num-box">374</div><div class="num-box">445</div><div class="num-box">463</div><div class="num-box">474</div><div class="num-box">695</div><div class="num-box">741</div><div class="num-box">750</div><div class="num-box">841</div><div class="num-box">842</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 058</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">033</div><div class="num-box">139</div><div class="num-box">191</div><div class="num-box">282</div><div class="num-box">319</div><div class="num-box">543</div><div class="num-box">633</div><div class="num-box">657</div><div class="num-box">805</div><div class="num-box">939</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 059</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">080</div><div class="num-box">183</div><div class="num-box">259</div><div class="num-box">260</div><div class="num-box">488</div><div class="num-box">506</div><div class="num-box">542</div><div class="num-box">677</div><div class="num-box">792</div><div class="num-box">919</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 060</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">043</div><div class="num-box">106</div><div class="num-box">224</div><div class="num-box">330</div><div class="num-box">378</div><div class="num-box">466</div><div class="num-box">613</div><div class="num-box">634</div><div class="num-box">727</div><div class="num-box">868</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 061</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">311</div><div class="num-box">412</div><div class="num-box">450</div><div class="num-box">457</div><div class="num-box">802</div><div class="num-box">821</div><div class="num-box">829</div><div class="num-box">858</div><div class="num-box">943</div><div class="num-box">946</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 062</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">007</div><div class="num-box">039</div><div class="num-box">130</div><div class="num-box">156</div><div class="num-box">175</div><div class="num-box">281</div><div class="num-box">572</div><div class="num-box">602</div><div class="num-box">777</div><div class="num-box">952</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 063</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">392</div><div class="num-box">393</div><div class="num-box">405</div><div class="num-box">527</div><div class="num-box">567</div><div class="num-box">586</div><div class="num-box">627</div><div class="num-box">764</div><div class="num-box">978</div><div class="num-box">991</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 064</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">187</div><div class="num-box">226</div><div class="num-box">277</div><div class="num-box">456</div><div class="num-box">528</div><div class="num-box">700</div><div class="num-box">720</div><div class="num-box">747</div><div class="num-box">754</div><div class="num-box">928</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 065</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">157</div><div class="num-box">164</div><div class="num-box">199</div><div class="num-box">267</div><div class="num-box">371</div><div class="num-box">436</div><div class="num-box">447</div><div class="num-box">557</div><div class="num-box">645</div><div class="num-box">703</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 066</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">049</div><div class="num-box">083</div><div class="num-box">296</div><div class="num-box">437</div><div class="num-box">564</div><div class="num-box">833</div><div class="num-box">850</div><div class="num-box">852</div><div class="num-box">860</div><div class="num-box">936</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 067</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">056</div><div class="num-box">354</div><div class="num-box">573</div><div class="num-box">604</div><div class="num-box">664</div><div class="num-box">676</div><div class="num-box">847</div><div class="num-box">900</div><div class="num-box">937</div><div class="num-box">971</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 068</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">073</div><div class="num-box">152</div><div class="num-box">237</div><div class="num-box">297</div><div class="num-box">313</div><div class="num-box">418</div><div class="num-box">422</div><div class="num-box">497</div><div class="num-box">715</div><div class="num-box">778</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 069</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">053</div><div class="num-box">090</div><div class="num-box">159</div><div class="num-box">292</div><div class="num-box">307</div><div class="num-box">359</div><div class="num-box">428</div><div class="num-box">577</div><div class="num-box">589</div><div class="num-box">743</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 070</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">018</div><div class="num-box">069</div><div class="num-box">188</div><div class="num-box">255</div><div class="num-box">375</div><div class="num-box">397</div><div class="num-box">584</div><div class="num-box">654</div><div class="num-box">663</div><div class="num-box">998</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 071</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">146</div><div class="num-box">150</div><div class="num-box">229</div><div class="num-box">321</div><div class="num-box">353</div><div class="num-box">429</div><div class="num-box">438</div><div class="num-box">546</div><div class="num-box">761</div><div class="num-box">957</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 072</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">003</div><div class="num-box">082</div><div class="num-box">334</div><div class="num-box">485</div><div class="num-box">530</div><div class="num-box">538</div><div class="num-box">625</div><div class="num-box">726</div><div class="num-box">875</div><div class="num-box">970</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 073</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">005</div><div class="num-box">102</div><div class="num-box">111</div><div class="num-box">216</div><div class="num-box">328</div><div class="num-box">409</div><div class="num-box">442</div><div class="num-box">478</div><div class="num-box">513</div><div class="num-box">838</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 074</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">177</div><div class="num-box">242</div><div class="num-box">312</div><div class="num-box">348</div><div class="num-box">441</div><div class="num-box">704</div><div class="num-box">721</div><div class="num-box">745</div><div class="num-box">793</div><div class="num-box">844</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 075</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">029</div><div class="num-box">119</div><div class="num-box">203</div><div class="num-box">251</div><div class="num-box">325</div><div class="num-box">326</div><div class="num-box">681</div><div class="num-box">687</div><div class="num-box">755</div><div class="num-box">947</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 076</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">223</div><div class="num-box">254</div><div class="num-box">257</div><div class="num-box">514</div><div class="num-box">587</div><div class="num-box">696</div><div class="num-box">791</div><div class="num-box">904</div><div class="num-box">973</div><div class="num-box">996</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 077</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">041</div><div class="num-box">044</div><div class="num-box">122</div><div class="num-box">222</div><div class="num-box">376</div><div class="num-box">434</div><div class="num-box">595</div><div class="num-box">733</div><div class="num-box">913</div><div class="num-box">989</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 078</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">030</div><div class="num-box">253</div><div class="num-box">293</div><div class="num-box">379</div><div class="num-box">550</div><div class="num-box">732</div><div class="num-box">806</div><div class="num-box">867</div><div class="num-box">874</div><div class="num-box">987</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 079</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">125</div><div class="num-box">174</div><div class="num-box">268</div><div class="num-box">269</div><div class="num-box">288</div><div class="num-box">372</div><div class="num-box">500</div><div class="num-box">607</div><div class="num-box">856</div><div class="num-box">879</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 080</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">107</div><div class="num-box">136</div><div class="num-box">201</div><div class="num-box">433</div><div class="num-box">473</div><div class="num-box">482</div><div class="num-box">863</div><div class="num-box">866</div><div class="num-box">940</div><div class="num-box">963</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 081</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">072</div><div class="num-box">172</div><div class="num-box">246</div><div class="num-box">247</div><div class="num-box">362</div><div class="num-box">401</div><div class="num-box">446</div><div class="num-box">459</div><div class="num-box">628</div><div class="num-box">979</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 082</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">168</div><div class="num-box">179</div><div class="num-box">219</div><div class="num-box">389</div><div class="num-box">534</div><div class="num-box">536</div><div class="num-box">658</div><div class="num-box">882</div><div class="num-box">950</div><div class="num-box">977</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 083</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">148</div><div class="num-box">275</div><div class="num-box">322</div><div class="num-box">364</div><div class="num-box">426</div><div class="num-box">470</div><div class="num-box">499</div><div class="num-box">846</div><div class="num-box">903</div><div class="num-box">985</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 084</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">097</div><div class="num-box">338</div><div class="num-box">349</div><div class="num-box">357</div><div class="num-box">403</div><div class="num-box">570</div><div class="num-box">609</div><div class="num-box">710</div><div class="num-box">782</div><div class="num-box">931</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 085</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">002</div><div class="num-box">022</div><div class="num-box">220</div><div class="num-box">576</div><div class="num-box">716</div><div class="num-box">719</div><div class="num-box">725</div><div class="num-box">784</div><div class="num-box">881</div><div class="num-box">891</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 086</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">063</div><div class="num-box">153</div><div class="num-box">209</div><div class="num-box">218</div><div class="num-box">262</div><div class="num-box">495</div><div class="num-box">697</div><div class="num-box">702</div><div class="num-box">807</div><div class="num-box">981</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 087</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">037</div><div class="num-box">207</div><div class="num-box">215</div><div class="num-box">239</div><div class="num-box">423</div><div class="num-box">472</div><div class="num-box">617</div><div class="num-box">641</div><div class="num-box">653</div><div class="num-box">737</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 088</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">278</div><div class="num-box">416</div><div class="num-box">520</div><div class="num-box">594</div><div class="num-box">671</div><div class="num-box">730</div><div class="num-box">864</div><div class="num-box">894</div><div class="num-box">918</div><div class="num-box">980</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 089</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">038</div><div class="num-box">124</div><div class="num-box">317</div><div class="num-box">318</div><div class="num-box">468</div><div class="num-box">582</div><div class="num-box">779</div><div class="num-box">794</div><div class="num-box">927</div><div class="num-box">960</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 090</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">068</div><div class="num-box">287</div><div class="num-box">410</div><div class="num-box">510</div><div class="num-box">529</div><div class="num-box">585</div><div class="num-box">644</div><div class="num-box">661</div><div class="num-box">728</div><div class="num-box">914</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            
+            <div class="cut-cell first-row first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 091</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">001</div><div class="num-box">088</div><div class="num-box">101</div><div class="num-box">232</div><div class="num-box">417</div><div class="num-box">435</div><div class="num-box">686</div><div class="num-box">724</div><div class="num-box">933</div><div class="num-box">938</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-row">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 092</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">173</div><div class="num-box">302</div><div class="num-box">350</div><div class="num-box">683</div><div class="num-box">776</div><div class="num-box">781</div><div class="num-box">788</div><div class="num-box">849</div><div class="num-box">909</div><div class="num-box">951</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 093</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">008</div><div class="num-box">140</div><div class="num-box">558</div><div class="num-box">626</div><div class="num-box">647</div><div class="num-box">734</div><div class="num-box">843</div><div class="num-box">883</div><div class="num-box">901</div><div class="num-box">964</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 094</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">110</div><div class="num-box">411</div><div class="num-box">443</div><div class="num-box">475</div><div class="num-box">483</div><div class="num-box">601</div><div class="num-box">622</div><div class="num-box">659</div><div class="num-box">698</div><div class="num-box">941</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 095</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">034</div><div class="num-box">127</div><div class="num-box">184</div><div class="num-box">210</div><div class="num-box">248</div><div class="num-box">250</div><div class="num-box">305</div><div class="num-box">476</div><div class="num-box">660</div><div class="num-box">731</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 096</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">081</div><div class="num-box">301</div><div class="num-box">355</div><div class="num-box">388</div><div class="num-box">560</div><div class="num-box">672</div><div class="num-box">693</div><div class="num-box">773</div><div class="num-box">862</div><div class="num-box">983</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 097</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">040</div><div class="num-box">062</div><div class="num-box">116</div><div class="num-box">151</div><div class="num-box">258</div><div class="num-box">339</div><div class="num-box">424</div><div class="num-box">464</div><div class="num-box">803</div><div class="num-box">876</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 098</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">154</div><div class="num-box">197</div><div class="num-box">244</div><div class="num-box">294</div><div class="num-box">333</div><div class="num-box">440</div><div class="num-box">502</div><div class="num-box">640</div><div class="num-box">662</div><div class="num-box">736</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell first-col">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 099</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">065</div><div class="num-box">113</div><div class="num-box">147</div><div class="num-box">263</div><div class="num-box">342</div><div class="num-box">591</div><div class="num-box">637</div><div class="num-box">797</div><div class="num-box">835</div><div class="num-box">888</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cut-cell">
+                <span class="scissors">✂</span>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="brand">
+                            <span class="sub">BONO CONTRIBUCIÓN · SEDE SOCIAL</span>
+                            <span class="title">BARRIO CAROLINA II <small>PJ 3147</small></span>
+                        </div>
+                        <div class="carton-badge">CARTÓN N° 100</div>
+                    </div>
+                    <div class="num-grid">
+                        <div class="num-box">009</div><div class="num-box">020</div><div class="num-box">515</div><div class="num-box">562</div><div class="num-box">608</div><div class="num-box">780</div><div class="num-box">827</div><div class="num-box">877</div><div class="num-box">935</div><div class="num-box">988</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Vecino: ___________________________</span>
+                        <span>Mza/Casa o Tel: ________________</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+</body>
+</html>
