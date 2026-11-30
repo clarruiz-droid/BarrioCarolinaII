@@ -12,19 +12,23 @@ const PDF_PATH = path.join(DOCS_DIR, 'CARTONES_IMPRIMIBLES_A4.pdf');
 const MD_PATH = path.join(DOCS_DIR, 'PLANILLA_CONTROL_100_CARTONES.md');
 
 function generateRandomCartones() {
-    const todos = Array.from({ length: 1000 }, (_, i) => String(i).padStart(3, '0'));
-    for (let i = todos.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [todos[i], todos[j]] = [todos[j], todos[i]];
-    }
+    const centenas = Array.from({ length: 10 }, (_, k) => {
+        const arr = Array.from({ length: 100 }, (__, i) => String(k * 100 + i).padStart(3, '0'));
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    });
 
     const cartones = [];
     for (let c = 1; c <= 100; c++) {
+        const idx = c - 1;
         cartones.push({
             id: c,
             numeroCarton: String(c).padStart(2, '0'),
             estado: 'LIBRE',
-            numeros: todos.slice((c - 1) * 10, c * 10).sort(),
+            numeros: Array.from({ length: 10 }, (_, k) => centenas[k][idx]),
             comprador: null,
             fechaPago: null
         });
@@ -57,9 +61,13 @@ function validateCartones(cartones) {
         if (!Array.isArray(c.numeros) || c.numeros.length !== 10) {
             throw new Error(`Cartón #${c.id} no tiene exactamente 10 números`);
         }
-        for (const n of c.numeros) {
+        for (let k = 0; k < 10; k++) {
+            const n = c.numeros[k];
             if (!/^\d{3}$/.test(n)) {
                 throw new Error(`Número inválido "${n}" en cartón #${c.id}`);
+            }
+            if (Math.floor(parseInt(n, 10) / 100) !== k) {
+                throw new Error(`Cartón #${c.id} posición ${k} (${n}) no corresponde a la centena ${k}00-${k}99`);
             }
             if (seen.has(n)) {
                 throw new Error(`Número repetido "${n}" encontrado en cartón #${c.id}`);

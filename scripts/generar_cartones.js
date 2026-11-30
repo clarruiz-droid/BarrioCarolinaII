@@ -1,14 +1,15 @@
 const fs = require('fs');
 const path = require('path');
 
-// Generar 1000 números del "000" al "999"
-const todosLosNumeros = Array.from({ length: 1000 }, (_, i) => String(i).padStart(3, '0'));
-
-// Barajar aleatoriamente con Fisher-Yates
-for (let i = todosLosNumeros.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [todosLosNumeros[i], todosLosNumeros[j]] = [todosLosNumeros[j], todosLosNumeros[i]];
-}
+// Generar 10 centenas independientes (000-099, 100-199, ..., 900-999) y barajarlas con Fisher-Yates
+const centenas = Array.from({ length: 10 }, (_, k) => {
+    const arr = Array.from({ length: 100 }, (__, i) => String(k * 100 + i).padStart(3, '0'));
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+});
 
 // Ejemplo de algunos vecinos del sorteo anterior para poblar la demo
 const vecinosEjemplo = [
@@ -28,19 +29,19 @@ const vecinosEjemplo = [
     { vecino: "Lucía Salinas", casa: "Mza E Casa 4", telefono: "5492645880616" }
 ];
 
-// Repartir en 100 cartones de 10 números
+// Repartir en 100 cartones con exactamente 1 número aleatorio de cada centena (0XX..9XX)
 const cartones = [];
 for (let c = 1; c <= 100; c++) {
-    const numerosCarton = todosLosNumeros.slice((c - 1) * 10, c * 10).sort();
-    
-    // Asignar algunos como pagados o reservados como ejemplo inicial
+    const idx = c - 1;
+    const numerosCarton = Array.from({ length: 10 }, (_, k) => centenas[k][idx]);
+
     let estado = 'LIBRE';
     let comprador = null;
     let fechaPago = null;
 
     if (c <= vecinosEjemplo.length) {
         estado = 'PAGADO';
-        comprador = vecinosEjemplo[c - 1];
+        comprador = vecinosEjemplo[idx];
         fechaPago = new Date(Date.now() - (100 - c) * 3600000).toLocaleString('es-AR', { timeZone: 'America/Argentina/San_Juan' });
     } else if (c === vecinosEjemplo.length + 1 || c === vecinosEjemplo.length + 2) {
         estado = 'RESERVADO';
@@ -60,6 +61,9 @@ for (let c = 1; c <= 100; c++) {
 const outputDir = path.join(__dirname, '..', 'web');
 if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
-fs.writeFileSync(path.join(outputDir, 'cartones.json'), JSON.stringify(cartones, null, 2), 'utf8');
-console.log('✅ 100 cartones generados exitosamente en web/cartones.json');
+const jsonStr = JSON.stringify(cartones, null, 2);
+fs.writeFileSync(path.join(outputDir, 'cartones.json'), jsonStr, 'utf8');
+fs.writeFileSync(path.join(outputDir, 'cartones.js'), 'window.CARTONES_DATA = ' + jsonStr + ';', 'utf8');
+
+console.log('✅ 100 cartones equitativos (1 por centena) generados en web/cartones.json y web/cartones.js');
 console.log('Total numeros asignados:', cartones.reduce((acc, c) => acc + c.numeros.length, 0));
