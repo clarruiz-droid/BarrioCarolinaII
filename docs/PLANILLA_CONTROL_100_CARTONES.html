@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planilla de Control 100 Cartones - Barrio Carolina 2</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background: #cbd5e1;
+            color: #0f172a;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .page {
+            width: 281mm;
+            height: 190mm;
+            margin: 12px auto;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+            page-break-after: always;
+            break-after: page;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #15394f;
+            padding-bottom: 2mm;
+            height: 13mm;
+        }
+        .hdr-left h1 {
+            font-size: 10.5pt;
+            font-weight: 900;
+            color: #15394f;
+            letter-spacing: 0.2px;
+            line-height: 1.15;
+        }
+        .hdr-left p {
+            font-size: 7.4pt;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 0.8mm;
+        }
+        .hdr-badge {
+            background: #15394f;
+            color: #ffffff;
+            padding: 1.4mm 3.2mm;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 7.8pt;
+            font-weight: 900;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        .hdr-badge span {
+            font-size: 6.8pt;
+            font-weight: 700;
+            color: #fde68a;
+        }
+
+        .ctrl-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .ctrl-table thead tr {
+            height: 6.5mm;
+            background: #15394f;
+            color: #ffffff;
+        }
+        .ctrl-table th {
+            font-size: 7.6pt;
+            font-weight: 800;
+            border: 0.8px solid #15394f;
+            letter-spacing: 0.2px;
+        }
+        .col-carton { width: 16mm; text-align: center; }
+        .col-nums   { width: 88mm; text-align: center; }
+        .col-vecino { width: 66mm; text-align: left; padding-left: 2.5mm; }
+        .col-dom    { width: 51mm; text-align: left; padding-left: 2.5mm; }
+        .col-tel    { width: 38mm; text-align: left; padding-left: 2.5mm; }
+        .col-pagado { width: 22mm; text-align: center; }
+
+        .ctrl-table tbody tr {
+            height: 8.1mm;
+        }
+        .ctrl-table tbody td {
+            border: 0.8px solid #94a3b8;
+            vertical-align: middle;
+        }
+        .ctrl-table tbody td.td-carton {
+            text-align: center;
+            font-size: 9pt;
+            font-weight: 900;
+            color: #15394f;
+            background: #f1f5f9;
+        }
+        .ctrl-table tbody tr.zebra td.td-carton {
+            background: #e2e8f0;
+        }
+        .ctrl-table tbody td.td-nums {
+            text-align: center;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 6.8pt;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: -0.15px;
+            background: #ffffff;
+            padding: 0 1.2mm;
+        }
+        .ctrl-table tbody tr.zebra td.td-nums {
+            background: #f8fafc;
+        }
+        .ctrl-table tbody td.td-write,
+        .ctrl-table tbody td.td-pagado {
+            background: #ffffff;
+        }
+        .ctrl-table tbody td.td-pagado {
+            padding-left: 2.2mm;
+            text-align: left;
+        }
+        .chk {
+            font-size: 11pt;
+            color: #475569;
+            line-height: 1;
+        }
+
+        .page-footer {
+            height: 6mm;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 1.4mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #15394f;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 11px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(21, 57, 79, 0.38);
+            z-index: 100;
+        }
+        .print-btn:hover { background: #1e4e6b; }
+        @media print {
+            body { background: #ffffff; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Imprimir Planilla de Control (5 Hojas A4)</button>
+    
+        <section class="page">
+            <header class="page-header">
+                <div class="hdr-left">
+                    <h1>ASOCIACIÓN CIVIL UNIÓN VECINAL BARRIO CAROLINA 2 — PLANILLA DE CONTROL DE CARTONES</h1>
+                    <p>Gran Sorteo Anual 30/12/2026 (21:00 hs · Quiniela Nocturna SJ — Sale o Sale) · Valor Cartón: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</p>
+                </div>
+                <div class="hdr-badge">
+                    PÁGINA 1 DE 5<br>
+                    <span>Cartones 001 al 020</span>
+                </div>
+            </header>
+
+            <table class="ctrl-table">
+                <thead>
+                    <tr>
+                        <th class="col-carton">CARTÓN</th>
+                        <th class="col-nums">NÚMEROS INCLUIDOS (10)</th>
+                        <th class="col-vecino">VECINO</th>
+                        <th class="col-dom">DOMICILIO</th>
+                        <th class="col-tel">TELÉFONO</th>
+                        <th class="col-pagado">PAGADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr class="">
+                    <td class="td-carton">001</td>
+                    <td class="td-nums">029 · 136 · 296 · 388 · 456 · 585 · 646 · 772 · 817 · 925</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">002</td>
+                    <td class="td-nums">017 · 174 · 279 · 356 · 423 · 573 · 634 · 700 · 862 · 994</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">003</td>
+                    <td class="td-nums">025 · 181 · 252 · 381 · 451 · 549 · 618 · 753 · 808 · 931</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">004</td>
+                    <td class="td-nums">030 · 105 · 215 · 327 · 411 · 522 · 642 · 771 · 811 · 917</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">005</td>
+                    <td class="td-nums">063 · 166 · 295 · 306 · 489 · 546 · 683 · 794 · 806 · 973</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">006</td>
+                    <td class="td-nums">064 · 101 · 268 · 316 · 427 · 567 · 607 · 788 · 860 · 932</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">007</td>
+                    <td class="td-nums">007 · 133 · 203 · 311 · 402 · 579 · 612 · 707 · 824 · 952</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">008</td>
+                    <td class="td-nums">087 · 188 · 254 · 305 · 492 · 528 · 653 · 755 · 807 · 961</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">009</td>
+                    <td class="td-nums">040 · 168 · 232 · 368 · 457 · 529 · 628 · 710 · 848 · 979</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">010</td>
+                    <td class="td-nums">061 · 135 · 257 · 380 · 403 · 527 · 605 · 799 · 895 · 998</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">011</td>
+                    <td class="td-nums">008 · 155 · 217 · 348 · 479 · 584 · 608 · 701 · 828 · 946</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">012</td>
+                    <td class="td-nums">058 · 147 · 287 · 337 · 401 · 514 · 691 · 795 · 800 · 930</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">013</td>
+                    <td class="td-nums">073 · 159 · 211 · 378 · 490 · 561 · 669 · 738 · 875 · 960</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">014</td>
+                    <td class="td-nums">019 · 131 · 239 · 387 · 446 · 595 · 651 · 790 · 889 · 971</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">015</td>
+                    <td class="td-nums">056 · 104 · 200 · 318 · 472 · 554 · 638 · 722 · 855 · 966</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">016</td>
+                    <td class="td-nums">052 · 124 · 247 · 377 · 448 · 531 · 693 · 760 · 818 · 980</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">017</td>
+                    <td class="td-nums">027 · 193 · 275 · 308 · 453 · 578 · 600 · 766 · 803 · 954</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">018</td>
+                    <td class="td-nums">097 · 140 · 228 · 367 · 471 · 517 · 678 · 737 · 872 · 955</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">019</td>
+                    <td class="td-nums">082 · 148 · 266 · 374 · 420 · 566 · 625 · 746 · 802 · 915</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">020</td>
+                    <td class="td-nums">057 · 197 · 280 · 366 · 437 · 555 · 690 · 768 · 858 · 977</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <footer class="page-footer">
+                <span>Control Hoja 1/5 — Cartones entregados: _____ / 20</span>
+                <span>Cartones pagados: _____ / 20</span>
+                <span>Subtotal recaudado: $ ______________________</span>
+            </footer>
+        </section>
+
+        <section class="page">
+            <header class="page-header">
+                <div class="hdr-left">
+                    <h1>ASOCIACIÓN CIVIL UNIÓN VECINAL BARRIO CAROLINA 2 — PLANILLA DE CONTROL DE CARTONES</h1>
+                    <p>Gran Sorteo Anual 30/12/2026 (21:00 hs · Quiniela Nocturna SJ — Sale o Sale) · Valor Cartón: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</p>
+                </div>
+                <div class="hdr-badge">
+                    PÁGINA 2 DE 5<br>
+                    <span>Cartones 021 al 040</span>
+                </div>
+            </header>
+
+            <table class="ctrl-table">
+                <thead>
+                    <tr>
+                        <th class="col-carton">CARTÓN</th>
+                        <th class="col-nums">NÚMEROS INCLUIDOS (10)</th>
+                        <th class="col-vecino">VECINO</th>
+                        <th class="col-dom">DOMICILIO</th>
+                        <th class="col-tel">TELÉFONO</th>
+                        <th class="col-pagado">PAGADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr class="">
+                    <td class="td-carton">021</td>
+                    <td class="td-nums">020 · 191 · 234 · 302 · 443 · 501 · 660 · 708 · 842 · 937</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">022</td>
+                    <td class="td-nums">086 · 130 · 262 · 355 · 464 · 597 · 613 · 712 · 883 · 987</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">023</td>
+                    <td class="td-nums">099 · 122 · 285 · 364 · 406 · 542 · 659 · 791 · 865 · 941</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">024</td>
+                    <td class="td-nums">002 · 179 · 258 · 314 · 499 · 575 · 630 · 725 · 815 · 927</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">025</td>
+                    <td class="td-nums">070 · 142 · 208 · 324 · 440 · 593 · 627 · 719 · 882 · 929</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">026</td>
+                    <td class="td-nums">075 · 164 · 289 · 331 · 413 · 583 · 635 · 727 · 876 · 984</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">027</td>
+                    <td class="td-nums">016 · 156 · 269 · 344 · 486 · 506 · 631 · 774 · 832 · 947</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">028</td>
+                    <td class="td-nums">085 · 126 · 297 · 312 · 488 · 587 · 632 · 750 · 837 · 953</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">029</td>
+                    <td class="td-nums">046 · 113 · 255 · 375 · 425 · 539 · 623 · 744 · 801 · 949</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">030</td>
+                    <td class="td-nums">054 · 184 · 222 · 315 · 480 · 574 · 699 · 717 · 839 · 975</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">031</td>
+                    <td class="td-nums">065 · 151 · 216 · 332 · 497 · 588 · 692 · 787 · 886 · 976</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">032</td>
+                    <td class="td-nums">094 · 158 · 220 · 309 · 485 · 505 · 695 · 731 · 888 · 999</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">033</td>
+                    <td class="td-nums">006 · 176 · 283 · 371 · 496 · 541 · 697 · 775 · 826 · 989</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">034</td>
+                    <td class="td-nums">034 · 182 · 265 · 301 · 491 · 511 · 640 · 758 · 874 · 951</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">035</td>
+                    <td class="td-nums">045 · 114 · 267 · 342 · 412 · 526 · 686 · 777 · 851 · 919</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">036</td>
+                    <td class="td-nums">090 · 154 · 210 · 319 · 469 · 591 · 656 · 713 · 847 · 990</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">037</td>
+                    <td class="td-nums">066 · 117 · 235 · 353 · 462 · 516 · 620 · 784 · 857 · 945</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">038</td>
+                    <td class="td-nums">044 · 111 · 244 · 357 · 498 · 504 · 622 · 748 · 891 · 993</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">039</td>
+                    <td class="td-nums">028 · 141 · 213 · 307 · 458 · 570 · 689 · 759 · 833 · 965</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">040</td>
+                    <td class="td-nums">076 · 143 · 242 · 397 · 452 · 519 · 643 · 724 · 821 · 924</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <footer class="page-footer">
+                <span>Control Hoja 2/5 — Cartones entregados: _____ / 20</span>
+                <span>Cartones pagados: _____ / 20</span>
+                <span>Subtotal recaudado: $ ______________________</span>
+            </footer>
+        </section>
+
+        <section class="page">
+            <header class="page-header">
+                <div class="hdr-left">
+                    <h1>ASOCIACIÓN CIVIL UNIÓN VECINAL BARRIO CAROLINA 2 — PLANILLA DE CONTROL DE CARTONES</h1>
+                    <p>Gran Sorteo Anual 30/12/2026 (21:00 hs · Quiniela Nocturna SJ — Sale o Sale) · Valor Cartón: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</p>
+                </div>
+                <div class="hdr-badge">
+                    PÁGINA 3 DE 5<br>
+                    <span>Cartones 041 al 060</span>
+                </div>
+            </header>
+
+            <table class="ctrl-table">
+                <thead>
+                    <tr>
+                        <th class="col-carton">CARTÓN</th>
+                        <th class="col-nums">NÚMEROS INCLUIDOS (10)</th>
+                        <th class="col-vecino">VECINO</th>
+                        <th class="col-dom">DOMICILIO</th>
+                        <th class="col-tel">TELÉFONO</th>
+                        <th class="col-pagado">PAGADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr class="">
+                    <td class="td-carton">041</td>
+                    <td class="td-nums">083 · 198 · 231 · 333 · 493 · 543 · 667 · 733 · 819 · 911</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">042</td>
+                    <td class="td-nums">024 · 167 · 263 · 392 · 455 · 520 · 679 · 770 · 814 · 967</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">043</td>
+                    <td class="td-nums">055 · 106 · 256 · 361 · 422 · 513 · 602 · 742 · 863 · 902</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">044</td>
+                    <td class="td-nums">062 · 160 · 227 · 317 · 435 · 510 · 639 · 793 · 804 · 940</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">045</td>
+                    <td class="td-nums">081 · 121 · 212 · 395 · 467 · 559 · 649 · 786 · 836 · 972</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">046</td>
+                    <td class="td-nums">003 · 157 · 243 · 399 · 484 · 599 · 668 · 762 · 859 · 962</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">047</td>
+                    <td class="td-nums">023 · 149 · 299 · 360 · 450 · 534 · 680 · 749 · 866 · 922</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">048</td>
+                    <td class="td-nums">079 · 138 · 229 · 390 · 434 · 530 · 677 · 796 · 816 · 936</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">049</td>
+                    <td class="td-nums">050 · 177 · 218 · 334 · 409 · 581 · 601 · 773 · 871 · 944</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">050</td>
+                    <td class="td-nums">072 · 173 · 246 · 328 · 474 · 532 · 619 · 752 · 825 · 988</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">051</td>
+                    <td class="td-nums">018 · 153 · 209 · 391 · 460 · 596 · 626 · 754 · 880 · 904</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">052</td>
+                    <td class="td-nums">077 · 125 · 281 · 325 · 404 · 592 · 662 · 782 · 831 · 909</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">053</td>
+                    <td class="td-nums">039 · 171 · 251 · 358 · 428 · 533 · 647 · 716 · 820 · 920</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">054</td>
+                    <td class="td-nums">001 · 102 · 205 · 313 · 442 · 523 · 666 · 741 · 840 · 913</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">055</td>
+                    <td class="td-nums">012 · 180 · 278 · 330 · 417 · 560 · 661 · 721 · 877 · 959</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">056</td>
+                    <td class="td-nums">037 · 163 · 270 · 340 · 494 · 544 · 648 · 780 · 829 · 935</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">057</td>
+                    <td class="td-nums">014 · 178 · 207 · 370 · 431 · 507 · 603 · 703 · 887 · 939</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">058</td>
+                    <td class="td-nums">032 · 115 · 226 · 359 · 438 · 502 · 688 · 785 · 881 · 923</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">059</td>
+                    <td class="td-nums">078 · 187 · 294 · 373 · 487 · 572 · 682 · 732 · 861 · 991</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">060</td>
+                    <td class="td-nums">041 · 110 · 290 · 354 · 400 · 594 · 641 · 779 · 856 · 957</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <footer class="page-footer">
+                <span>Control Hoja 3/5 — Cartones entregados: _____ / 20</span>
+                <span>Cartones pagados: _____ / 20</span>
+                <span>Subtotal recaudado: $ ______________________</span>
+            </footer>
+        </section>
+
+        <section class="page">
+            <header class="page-header">
+                <div class="hdr-left">
+                    <h1>ASOCIACIÓN CIVIL UNIÓN VECINAL BARRIO CAROLINA 2 — PLANILLA DE CONTROL DE CARTONES</h1>
+                    <p>Gran Sorteo Anual 30/12/2026 (21:00 hs · Quiniela Nocturna SJ — Sale o Sale) · Valor Cartón: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</p>
+                </div>
+                <div class="hdr-badge">
+                    PÁGINA 4 DE 5<br>
+                    <span>Cartones 061 al 080</span>
+                </div>
+            </header>
+
+            <table class="ctrl-table">
+                <thead>
+                    <tr>
+                        <th class="col-carton">CARTÓN</th>
+                        <th class="col-nums">NÚMEROS INCLUIDOS (10)</th>
+                        <th class="col-vecino">VECINO</th>
+                        <th class="col-dom">DOMICILIO</th>
+                        <th class="col-tel">TELÉFONO</th>
+                        <th class="col-pagado">PAGADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr class="">
+                    <td class="td-carton">061</td>
+                    <td class="td-nums">069 · 162 · 225 · 389 · 408 · 569 · 698 · 711 · 835 · 908</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">062</td>
+                    <td class="td-nums">092 · 165 · 202 · 379 · 482 · 537 · 636 · 736 · 894 · 916</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">063</td>
+                    <td class="td-nums">096 · 175 · 245 · 376 · 410 · 558 · 615 · 704 · 827 · 958</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">064</td>
+                    <td class="td-nums">068 · 120 · 236 · 386 · 419 · 576 · 675 · 751 · 885 · 928</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">065</td>
+                    <td class="td-nums">009 · 150 · 293 · 323 · 463 · 589 · 654 · 769 · 813 · 938</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">066</td>
+                    <td class="td-nums">071 · 119 · 233 · 336 · 436 · 521 · 604 · 797 · 805 · 901</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">067</td>
+                    <td class="td-nums">091 · 196 · 241 · 303 · 424 · 524 · 685 · 739 · 830 · 970</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">068</td>
+                    <td class="td-nums">004 · 116 · 224 · 352 · 433 · 553 · 696 · 706 · 849 · 933</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">069</td>
+                    <td class="td-nums">095 · 134 · 201 · 320 · 416 · 580 · 614 · 723 · 844 · 969</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">070</td>
+                    <td class="td-nums">021 · 190 · 277 · 372 · 470 · 556 · 633 · 776 · 868 · 981</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">071</td>
+                    <td class="td-nums">042 · 100 · 237 · 384 · 459 · 551 · 617 · 705 · 879 · 968</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">072</td>
+                    <td class="td-nums">036 · 183 · 284 · 363 · 407 · 509 · 672 · 735 · 853 · 903</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">073</td>
+                    <td class="td-nums">011 · 194 · 261 · 350 · 432 · 586 · 624 · 767 · 890 · 982</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">074</td>
+                    <td class="td-nums">084 · 103 · 249 · 351 · 447 · 508 · 644 · 734 · 810 · 900</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">075</td>
+                    <td class="td-nums">048 · 186 · 240 · 383 · 415 · 518 · 674 · 798 · 852 · 948</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">076</td>
+                    <td class="td-nums">047 · 185 · 272 · 329 · 405 · 563 · 657 · 715 · 892 · 983</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">077</td>
+                    <td class="td-nums">093 · 189 · 276 · 349 · 475 · 548 · 665 · 740 · 897 · 910</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">078</td>
+                    <td class="td-nums">015 · 146 · 264 · 396 · 473 · 500 · 606 · 747 · 896 · 912</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">079</td>
+                    <td class="td-nums">080 · 112 · 271 · 385 · 430 · 590 · 609 · 728 · 823 · 985</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">080</td>
+                    <td class="td-nums">067 · 132 · 253 · 365 · 476 · 538 · 684 · 729 · 841 · 942</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <footer class="page-footer">
+                <span>Control Hoja 4/5 — Cartones entregados: _____ / 20</span>
+                <span>Cartones pagados: _____ / 20</span>
+                <span>Subtotal recaudado: $ ______________________</span>
+            </footer>
+        </section>
+
+        <section class="page">
+            <header class="page-header">
+                <div class="hdr-left">
+                    <h1>ASOCIACIÓN CIVIL UNIÓN VECINAL BARRIO CAROLINA 2 — PLANILLA DE CONTROL DE CARTONES</h1>
+                    <p>Gran Sorteo Anual 30/12/2026 (21:00 hs · Quiniela Nocturna SJ — Sale o Sale) · Valor Cartón: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</p>
+                </div>
+                <div class="hdr-badge">
+                    PÁGINA 5 DE 5<br>
+                    <span>Cartones 081 al 100</span>
+                </div>
+            </header>
+
+            <table class="ctrl-table">
+                <thead>
+                    <tr>
+                        <th class="col-carton">CARTÓN</th>
+                        <th class="col-nums">NÚMEROS INCLUIDOS (10)</th>
+                        <th class="col-vecino">VECINO</th>
+                        <th class="col-dom">DOMICILIO</th>
+                        <th class="col-tel">TELÉFONO</th>
+                        <th class="col-pagado">PAGADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr class="">
+                    <td class="td-carton">081</td>
+                    <td class="td-nums">059 · 192 · 230 · 345 · 449 · 536 · 671 · 743 · 870 · 950</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">082</td>
+                    <td class="td-nums">005 · 144 · 260 · 369 · 421 · 547 · 694 · 720 · 867 · 956</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">083</td>
+                    <td class="td-nums">053 · 123 · 291 · 347 · 418 · 598 · 616 · 783 · 845 · 905</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">084</td>
+                    <td class="td-nums">043 · 195 · 274 · 310 · 439 · 512 · 611 · 757 · 850 · 914</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">085</td>
+                    <td class="td-nums">098 · 152 · 248 · 362 · 465 · 545 · 655 · 761 · 898 · 918</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">086</td>
+                    <td class="td-nums">013 · 199 · 288 · 300 · 441 · 582 · 670 · 745 · 893 · 995</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">087</td>
+                    <td class="td-nums">000 · 118 · 238 · 322 · 478 · 557 · 610 · 765 · 834 · 996</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">088</td>
+                    <td class="td-nums">035 · 109 · 298 · 335 · 429 · 562 · 658 · 764 · 822 · 943</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">089</td>
+                    <td class="td-nums">089 · 128 · 273 · 398 · 426 · 564 · 687 · 718 · 812 · 964</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">090</td>
+                    <td class="td-nums">051 · 145 · 259 · 338 · 461 · 515 · 629 · 789 · 899 · 906</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">091</td>
+                    <td class="td-nums">033 · 169 · 250 · 346 · 483 · 568 · 676 · 763 · 846 · 978</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">092</td>
+                    <td class="td-nums">088 · 170 · 286 · 339 · 454 · 535 · 652 · 792 · 884 · 926</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">093</td>
+                    <td class="td-nums">010 · 161 · 282 · 382 · 444 · 565 · 621 · 778 · 838 · 921</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">094</td>
+                    <td class="td-nums">026 · 139 · 223 · 341 · 495 · 525 · 637 · 756 · 873 · 997</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">095</td>
+                    <td class="td-nums">074 · 127 · 221 · 326 · 468 · 577 · 663 · 702 · 854 · 907</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">096</td>
+                    <td class="td-nums">060 · 129 · 204 · 343 · 466 · 571 · 664 · 730 · 864 · 963</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">097</td>
+                    <td class="td-nums">049 · 137 · 219 · 394 · 477 · 503 · 650 · 709 · 878 · 934</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">098</td>
+                    <td class="td-nums">022 · 107 · 292 · 321 · 414 · 540 · 681 · 726 · 809 · 974</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="">
+                    <td class="td-carton">099</td>
+                    <td class="td-nums">038 · 172 · 214 · 393 · 445 · 552 · 645 · 714 · 843 · 992</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                <tr class="zebra">
+                    <td class="td-carton">100</td>
+                    <td class="td-nums">031 · 108 · 206 · 304 · 481 · 550 · 673 · 781 · 869 · 986</td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-write"></td>
+                    <td class="td-pagado"><span class="chk">☐</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <footer class="page-footer">
+                <span>Control Hoja 5/5 — Cartones entregados: _____ / 20</span>
+                <span>Cartones pagados: _____ / 20</span>
+                <span>Subtotal recaudado: $ ______________________</span>
+            </footer>
+        </section>
+</body>
+</html>
