@@ -21,6 +21,9 @@
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
+        .nowrap {
+            white-space: nowrap;
+        }
         .page {
             width: 210mm;
             height: 297mm;
@@ -49,6 +52,9 @@
         }
         .slot.with-cut {
             border-bottom: 1px dashed #94a3b8;
+        }
+        .empty-slot {
+            background: #ffffff;
         }
         .cut-icon {
             position: absolute;
@@ -208,7 +214,7 @@
         .back-middle {
             display: flex;
             flex-direction: column;
-            gap: 2mm;
+            gap: 1.6mm;
             height: 100%;
             min-width: 0;
         }
@@ -216,55 +222,77 @@
             background: #fcf6e3;
             border: 1.2px solid #b45309;
             border-radius: 4px;
-            padding: 2.4mm 2.5mm;
-            flex: 1;
+            padding: 1.8mm 2.1mm;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
         .fund-title {
-            font-size: 7.4pt;
+            font-size: 6.8pt;
             font-weight: 900;
             color: #15394f;
-            line-height: 1.2;
+            line-height: 1.18;
+            text-align: center;
             border-bottom: 1px solid #e2d5b5;
-            padding-bottom: 1.2mm;
-            margin-bottom: 1.3mm;
+            padding-bottom: 1mm;
+            margin-bottom: 1mm;
         }
         .fund-body {
-            font-size: 6.7pt;
-            line-height: 1.35;
+            font-size: 5.75pt;
+            line-height: 1.3;
             color: #0f172a;
         }
-        .fund-body .mt-gap {
-            margin-top: 1.3mm;
+        .fund-subtitle {
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0.4mm;
+        }
+        .fund-item {
+            padding-left: 0.5mm;
+            line-height: 1.32;
+        }
+        .fund-divider {
+            border-top: 1px dashed #d6c59e;
+            margin: 1mm 0 0.8mm 0;
+        }
+        .fund-total {
+            font-size: 6.6pt;
+            font-weight: 900;
+            color: #8b261d;
+            line-height: 1.2;
+        }
+        .fund-subnote {
+            font-size: 5.6pt;
+            line-height: 1.25;
+            color: #334155;
+            margin-top: 0.5mm;
         }
 
         .cond-box {
             background: #f1f5f9;
             border: 1px solid #94a3b8;
             border-radius: 4px;
-            padding: 2.2mm 2.4mm;
+            padding: 1.7mm 2.1mm;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
         .cond-title {
-            font-size: 6.7pt;
+            font-size: 6.2pt;
             font-weight: 900;
             color: #8b261d;
-            margin-bottom: 1mm;
+            margin-bottom: 0.7mm;
             letter-spacing: 0.15px;
         }
         .cond-list {
-            font-size: 5.95pt;
-            line-height: 1.3;
+            font-size: 5.45pt;
+            line-height: 1.25;
             color: #1e293b;
             font-weight: 600;
             display: flex;
             flex-direction: column;
-            gap: 0.9mm;
+            gap: 0.7mm;
         }
 
         .back-right {
@@ -371,8 +399,7 @@
 </head>
 <body>
     <button class="print-btn no-print" onclick="window.print()">🖨️ Imprimir Hoja Ejemplo (3 Cartones A4 Doble Faz)</button>
-
-    <!-- PÁGINA 1: FRENTE (001, 002, 003) -->
+    
     <section class="page page-front">
         <div class="slot with-cut">
         <div class="card-front">
@@ -384,7 +411,7 @@
                     </div>
                     <div class="front-badges">
                         <div class="carton-badge">CARTÓN N° 001</div>
-                        <div class="valor-pill">VALOR CARTÓN: $40.000 ($4.000 c/núm.)</div>
+                        <div class="valor-pill">VALOR CARTÓN: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</div>
                     </div>
                 </div>
                 <div class="front-subbar">
@@ -404,7 +431,7 @@
             </div>
         </div>
     <span class="cut-icon cut-left">✂</span><span class="cut-icon cut-right">✂</span></div>
-<div class="slot with-cut">
+        <div class="slot with-cut">
         <div class="card-front">
             <div>
                 <div class="front-top">
@@ -414,7 +441,7 @@
                     </div>
                     <div class="front-badges">
                         <div class="carton-badge">CARTÓN N° 002</div>
-                        <div class="valor-pill">VALOR CARTÓN: $40.000 ($4.000 c/núm.)</div>
+                        <div class="valor-pill">VALOR CARTÓN: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</div>
                     </div>
                 </div>
                 <div class="front-subbar">
@@ -434,7 +461,7 @@
             </div>
         </div>
     <span class="cut-icon cut-left">✂</span><span class="cut-icon cut-right">✂</span></div>
-<div class="slot ">
+        <div class="slot ">
         <div class="card-front">
             <div>
                 <div class="front-top">
@@ -444,7 +471,7 @@
                     </div>
                     <div class="front-badges">
                         <div class="carton-badge">CARTÓN N° 003</div>
-                        <div class="valor-pill">VALOR CARTÓN: $40.000 ($4.000 c/núm.)</div>
+                        <div class="valor-pill">VALOR CARTÓN: $&nbsp;40.000 ($&nbsp;4.000 c/núm.)</div>
                     </div>
                 </div>
                 <div class="front-subbar">
@@ -466,36 +493,42 @@
     </div>
     </section>
 
-    <!-- PÁGINA 2: DORSO (001, 002, 003) -->
     <section class="page page-back">
         <div class="slot with-cut">
         <div class="card-back">
-            <!-- Columna 1: Flyer Oficial a altura completa -->
+            <!-- Columna 1: Flyer Oficial -->
             <div class="back-poster-wrap">
                 <img src="./afiche_sorteo_2026_oficial.jpg" alt="Gran Sorteo Anual 2026 - Barrio Carolina 2" class="back-poster">
             </div>
 
-            <!-- Columna 2: Texto de Recaudación + Condiciones Sale o Sale -->
+            <!-- Columna 2: Recaudación mejorada sin cortes + Condiciones Sale o Sale -->
             <div class="back-middle">
                 <div class="fund-box">
-                    <div class="fund-title">RIFA PARA RECAUDAR FONDOS PARA LA CONSTRUCCIÓN DE LA SEDE SOCIAL.</div>
+                    <div class="fund-title">
+                        RIFA PARA RECAUDAR FONDOS<br>
+                        CONSTRUCCIÓN DE LA SEDE SOCIAL
+                    </div>
                     <div class="fund-body">
-                        <p><b>Distribución de la recaudación:</b> Cuotas sociales <b>$ 5.000</b> hasta enero de 2027 | Compra de materiales <b>$ 35.000</b>.</p>
-                        <p class="mt-gap"><b>Valor del cartón: $ 40.000.</b> Cada cartón participa con 10 números (valor por número individual: <b>$ 4.000</b>).</p>
+                        <div class="fund-subtitle">Distribución de la recaudación:</div>
+                        <div class="fund-item">• Cuotas sociales (hasta ene. 2027): <b class="nowrap">$&nbsp;5.000</b></div>
+                        <div class="fund-item">• Compra de materiales: <b class="nowrap">$&nbsp;35.000</b></div>
+                        <div class="fund-divider"></div>
+                        <div class="fund-total">Valor del cartón: <span class="nowrap">$&nbsp;40.000</span></div>
+                        <div class="fund-subnote">Cada cartón participa con <b class="nowrap">10&nbsp;números</b><br>(valor por número individual: <b class="nowrap">$&nbsp;4.000</b>).</div>
                     </div>
                 </div>
 
                 <div class="cond-box">
                     <div class="cond-title">CONDICIONES — MODALIDAD "SALE O SALE"</div>
                     <div class="cond-list">
-                        <div>• Juegan 100 cartones (del 000 al 999) el Mié. 30/12/2026 a las 21:00 hs por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
+                        <div>• Juegan 100 cartones (<span class="nowrap">000 al 999</span>) el Mié. 30/12/2026 a las <span class="nowrap">21:00 hs</span> por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
                         <div>• Los 12 premios se adjudican del 1° al 12° según el orden de las 20 ubicaciones del extracto oficial; si un número no fue abonado, pasa al siguiente puesto hasta entregar todos los premios.</div>
-                        <div>• Consultas: 264 509 9234 · Sede Vecinal B° Carolina 2.</div>
+                        <div>• Consultas: <span class="nowrap">264 509 9234</span> · Sede Vecinal B° Carolina 2.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Columna 3 (~1/3): Control de Venta Pre-impreso -->
+            <!-- Columna 3 (~1/3): Control de Números Pre-impreso -->
             <div class="back-right">
                 <div class="reg-header">CONTROL DE NÚMEROS · CARTÓN 001</div>
                 <table class="reg-table">
@@ -564,34 +597,41 @@
             </div>
         </div>
     <span class="cut-icon cut-left">✂</span><span class="cut-icon cut-right">✂</span></div>
-<div class="slot with-cut">
+        <div class="slot with-cut">
         <div class="card-back">
-            <!-- Columna 1: Flyer Oficial a altura completa -->
+            <!-- Columna 1: Flyer Oficial -->
             <div class="back-poster-wrap">
                 <img src="./afiche_sorteo_2026_oficial.jpg" alt="Gran Sorteo Anual 2026 - Barrio Carolina 2" class="back-poster">
             </div>
 
-            <!-- Columna 2: Texto de Recaudación + Condiciones Sale o Sale -->
+            <!-- Columna 2: Recaudación mejorada sin cortes + Condiciones Sale o Sale -->
             <div class="back-middle">
                 <div class="fund-box">
-                    <div class="fund-title">RIFA PARA RECAUDAR FONDOS PARA LA CONSTRUCCIÓN DE LA SEDE SOCIAL.</div>
+                    <div class="fund-title">
+                        RIFA PARA RECAUDAR FONDOS<br>
+                        CONSTRUCCIÓN DE LA SEDE SOCIAL
+                    </div>
                     <div class="fund-body">
-                        <p><b>Distribución de la recaudación:</b> Cuotas sociales <b>$ 5.000</b> hasta enero de 2027 | Compra de materiales <b>$ 35.000</b>.</p>
-                        <p class="mt-gap"><b>Valor del cartón: $ 40.000.</b> Cada cartón participa con 10 números (valor por número individual: <b>$ 4.000</b>).</p>
+                        <div class="fund-subtitle">Distribución de la recaudación:</div>
+                        <div class="fund-item">• Cuotas sociales (hasta ene. 2027): <b class="nowrap">$&nbsp;5.000</b></div>
+                        <div class="fund-item">• Compra de materiales: <b class="nowrap">$&nbsp;35.000</b></div>
+                        <div class="fund-divider"></div>
+                        <div class="fund-total">Valor del cartón: <span class="nowrap">$&nbsp;40.000</span></div>
+                        <div class="fund-subnote">Cada cartón participa con <b class="nowrap">10&nbsp;números</b><br>(valor por número individual: <b class="nowrap">$&nbsp;4.000</b>).</div>
                     </div>
                 </div>
 
                 <div class="cond-box">
                     <div class="cond-title">CONDICIONES — MODALIDAD "SALE O SALE"</div>
                     <div class="cond-list">
-                        <div>• Juegan 100 cartones (del 000 al 999) el Mié. 30/12/2026 a las 21:00 hs por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
+                        <div>• Juegan 100 cartones (<span class="nowrap">000 al 999</span>) el Mié. 30/12/2026 a las <span class="nowrap">21:00 hs</span> por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
                         <div>• Los 12 premios se adjudican del 1° al 12° según el orden de las 20 ubicaciones del extracto oficial; si un número no fue abonado, pasa al siguiente puesto hasta entregar todos los premios.</div>
-                        <div>• Consultas: 264 509 9234 · Sede Vecinal B° Carolina 2.</div>
+                        <div>• Consultas: <span class="nowrap">264 509 9234</span> · Sede Vecinal B° Carolina 2.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Columna 3 (~1/3): Control de Venta Pre-impreso -->
+            <!-- Columna 3 (~1/3): Control de Números Pre-impreso -->
             <div class="back-right">
                 <div class="reg-header">CONTROL DE NÚMEROS · CARTÓN 002</div>
                 <table class="reg-table">
@@ -660,34 +700,41 @@
             </div>
         </div>
     <span class="cut-icon cut-left">✂</span><span class="cut-icon cut-right">✂</span></div>
-<div class="slot ">
+        <div class="slot ">
         <div class="card-back">
-            <!-- Columna 1: Flyer Oficial a altura completa -->
+            <!-- Columna 1: Flyer Oficial -->
             <div class="back-poster-wrap">
                 <img src="./afiche_sorteo_2026_oficial.jpg" alt="Gran Sorteo Anual 2026 - Barrio Carolina 2" class="back-poster">
             </div>
 
-            <!-- Columna 2: Texto de Recaudación + Condiciones Sale o Sale -->
+            <!-- Columna 2: Recaudación mejorada sin cortes + Condiciones Sale o Sale -->
             <div class="back-middle">
                 <div class="fund-box">
-                    <div class="fund-title">RIFA PARA RECAUDAR FONDOS PARA LA CONSTRUCCIÓN DE LA SEDE SOCIAL.</div>
+                    <div class="fund-title">
+                        RIFA PARA RECAUDAR FONDOS<br>
+                        CONSTRUCCIÓN DE LA SEDE SOCIAL
+                    </div>
                     <div class="fund-body">
-                        <p><b>Distribución de la recaudación:</b> Cuotas sociales <b>$ 5.000</b> hasta enero de 2027 | Compra de materiales <b>$ 35.000</b>.</p>
-                        <p class="mt-gap"><b>Valor del cartón: $ 40.000.</b> Cada cartón participa con 10 números (valor por número individual: <b>$ 4.000</b>).</p>
+                        <div class="fund-subtitle">Distribución de la recaudación:</div>
+                        <div class="fund-item">• Cuotas sociales (hasta ene. 2027): <b class="nowrap">$&nbsp;5.000</b></div>
+                        <div class="fund-item">• Compra de materiales: <b class="nowrap">$&nbsp;35.000</b></div>
+                        <div class="fund-divider"></div>
+                        <div class="fund-total">Valor del cartón: <span class="nowrap">$&nbsp;40.000</span></div>
+                        <div class="fund-subnote">Cada cartón participa con <b class="nowrap">10&nbsp;números</b><br>(valor por número individual: <b class="nowrap">$&nbsp;4.000</b>).</div>
                     </div>
                 </div>
 
                 <div class="cond-box">
                     <div class="cond-title">CONDICIONES — MODALIDAD "SALE O SALE"</div>
                     <div class="cond-list">
-                        <div>• Juegan 100 cartones (del 000 al 999) el Mié. 30/12/2026 a las 21:00 hs por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
+                        <div>• Juegan 100 cartones (<span class="nowrap">000 al 999</span>) el Mié. 30/12/2026 a las <span class="nowrap">21:00 hs</span> por Quiniela Nocturna de San Juan (últimas 3 cifras).</div>
                         <div>• Los 12 premios se adjudican del 1° al 12° según el orden de las 20 ubicaciones del extracto oficial; si un número no fue abonado, pasa al siguiente puesto hasta entregar todos los premios.</div>
-                        <div>• Consultas: 264 509 9234 · Sede Vecinal B° Carolina 2.</div>
+                        <div>• Consultas: <span class="nowrap">264 509 9234</span> · Sede Vecinal B° Carolina 2.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Columna 3 (~1/3): Control de Venta Pre-impreso -->
+            <!-- Columna 3 (~1/3): Control de Números Pre-impreso -->
             <div class="back-right">
                 <div class="reg-header">CONTROL DE NÚMEROS · CARTÓN 003</div>
                 <table class="reg-table">
